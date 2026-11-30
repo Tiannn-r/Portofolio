@@ -178,8 +178,9 @@
 
 /* ========================================================
    Rotating Shimmer Border Beam for Cards (Hover.dev Shimmer Border Card)
-   Laser beam traveling around rounded borders continuously
-   Active only when card is hovered
+   Hollow border mask: ONLY the 1.5px border is visible.
+   The entire center area is 100% masked out with zero bleed into the card.
+   Active only when parent card is hovered.
    ======================================================== */
 @keyframes card-border-spin {
   0% {
@@ -190,7 +191,24 @@
   }
 }
 
-.card-shimmer-beam {
+.card-shimmer-beam,
+.card-shimmer-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 20;
+}
+
+.card-shimmer-beam::before,
+.card-shimmer-border::before {
+  content: "";
   position: absolute;
   top: 50%;
   left: 50%;
@@ -200,11 +218,10 @@
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    transparent 230deg,
-    rgba(212, 165, 116, 0.1) 260deg,
-    rgba(212, 165, 116, 0.7) 300deg,
-    #F4E2C7 340deg,
-    #DAF1DE 355deg,
+    transparent 240deg,
+    rgba(212, 165, 116, 0.2) 270deg,
+    #D4A574 320deg,
+    #F4E2C7 350deg,
     #8EB69B 360deg
   );
   animation: card-border-spin 3.5s linear infinite;

@@ -37,11 +37,11 @@
             >
               <!-- Rotating Conic Shimmer Beam on Hover (Hover.dev Shimmer Border Card) -->
               <div
-                class="card-shimmer-beam z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                class="card-shimmer-beam z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
               ></div>
 
-              <!-- Inner Card -->
-              <div class="relative z-10 w-full h-full bg-forest-900/95 rounded-[10.5px] p-5 pl-14 transition-colors duration-200 group-hover:bg-forest-800/90">
+              <!-- Inner Card (100% Solid Background, No Center Bleed) -->
+              <div class="relative z-10 w-full h-full bg-[#0C201E] rounded-[10.5px] p-5 pl-14 transition-colors duration-200 group-hover:bg-[#0C201E]">
                 <!-- Icon Indicator -->
                 <div class="w-8 h-8 rounded-full bg-forest-800 border border-forest-700 flex items-center justify-center text-sage-400 absolute left-4 top-5">
                   <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -105,11 +105,11 @@
             >
               <!-- Rotating Conic Shimmer Beam on Hover (Hover.dev Shimmer Border Card) -->
               <div
-                class="card-shimmer-beam z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                class="card-shimmer-beam z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
               ></div>
 
-              <!-- Inner Card -->
-              <div class="relative z-10 w-full h-full bg-forest-900/95 rounded-[10.5px] p-5 pl-14 transition-colors duration-200 group-hover:bg-forest-800/90">
+              <!-- Inner Card (100% Solid Background, No Center Bleed) -->
+              <div class="relative z-10 w-full h-full bg-[#0C201E] rounded-[10.5px] p-5 pl-14 transition-colors duration-200 group-hover:bg-[#0C201E]">
                 <!-- Trophy Icon Indicator (Prestasi / Sertifikasi) -->
                 <div class="w-8 h-8 rounded-full bg-forest-800 border border-forest-700 flex items-center justify-center text-warm-400 group-hover:text-warm-300 absolute left-4 top-5 transition-colors">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

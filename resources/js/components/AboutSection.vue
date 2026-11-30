@@ -11,10 +11,10 @@
       <div class="lg:col-span-7 flex flex-col" v-reveal="{ type: 'fade-right', delay: 40, duration: 700, distance: '24px' }">
         <div class="group relative overflow-hidden rounded-2xl p-[1.5px] bg-forest-800/80 h-full flex flex-col transition-all duration-500 hover:shadow-2xl">
           <!-- Rotating Conic Shimmer Beam on Hover (Hover.dev Shimmer Border Card) -->
-          <div class="card-shimmer-beam z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="card-shimmer-beam z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-          <!-- Inner Card Container -->
-          <div class="relative z-10 w-full h-full flex flex-col justify-between overflow-hidden rounded-[14.5px] bg-forest-900/95 p-6 sm:p-7">
+          <!-- Inner Card Container (100% Solid Background, No Center Bleed) -->
+          <div class="relative z-10 w-full h-full flex flex-col justify-between overflow-hidden rounded-[14.5px] bg-[#0C201E] p-6 sm:p-7">
             <!-- Top Row: Photo + Narrative -->
           <div class="flex flex-col sm:flex-row gap-5 sm:gap-6 items-center sm:items-start relative z-10">
             <!-- Modern Portrait Photo Frame -->
@@ -176,10 +176,10 @@
       <div class="lg:col-span-5 flex flex-col" v-reveal="{ type: 'fade-left', delay: 120, duration: 900, distance: '24px' }">
         <div class="group relative overflow-hidden rounded-2xl p-[1.5px] bg-forest-800/80 h-full flex flex-col transition-all duration-500 hover:shadow-2xl">
           <!-- Rotating Conic Shimmer Beam on Hover (Hover.dev Shimmer Border Card) -->
-          <div class="card-shimmer-beam z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="card-shimmer-beam z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-          <!-- Inner Card Container -->
-          <div class="relative z-10 w-full h-full flex flex-col justify-between overflow-hidden rounded-[14.5px] bg-forest-900/95 p-6 sm:p-7">
+          <!-- Inner Card Container (100% Solid Background, No Center Bleed) -->
+          <div class="relative z-10 w-full h-full flex flex-col justify-between overflow-hidden rounded-[14.5px] bg-[#0C201E] p-6 sm:p-7">
             <div class="flex items-center justify-between mb-3">
               <h3 class="text-lg sm:text-xl font-bold text-mint-100 tracking-tight">
                 Keahlian Teknis

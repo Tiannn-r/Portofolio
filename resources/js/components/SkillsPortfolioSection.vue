@@ -33,11 +33,11 @@
           >
           <!-- Rotating Conic Shimmer Beam on Hover (Hover.dev Shimmer Border Card) -->
           <div
-            class="card-shimmer-beam z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            class="card-shimmer-beam z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
           ></div>
 
-          <!-- Inner Card Container -->
-          <div class="relative z-10 w-full h-full flex flex-col justify-between overflow-hidden rounded-[14px] bg-forest-900 transition-colors duration-500 group-hover:bg-forest-900/95 flex-1">
+          <!-- Inner Card Container (100% Solid Background, No Center Bleed) -->
+          <div class="relative z-10 w-full h-full flex flex-col justify-between overflow-hidden rounded-[14px] bg-[#0C201E] transition-colors duration-500 group-hover:bg-[#0C201E] flex-1">
 <!-- Thumbnail Image -->
           <div class="relative h-48 overflow-hidden border-b border-forest-700/80 bg-forest-950">
             <img
