@@ -17,15 +17,22 @@
         />
       </div>
 
-      <!-- 3x2 Grid Display (6 Projects) -->
+      <!-- 3x2 Grid Display (6 Projects) with Hover.dev Shimmer Border Card -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <GlassCard
+        <div
           v-for="project in filteredProjects"
           :key="project.id || project.slug || project.title"
-          variant="secondary"
-          class="flex flex-col justify-between group overflow-hidden !p-0 border border-forest-700 hover:border-sage-400/70 transition-colors duration-200"
+          class="group relative w-full overflow-hidden rounded-2xl bg-forest-800/80 p-[1.5px] transition-all duration-500 hover:scale-[1.01] hover:bg-forest-800/40 hover:shadow-2xl flex flex-col"
         >
-          <!-- Thumbnail Image -->
+          <!-- Shimmer Border Effect from Hover.dev (Theme Aligned: Sage & Warm Amber) -->
+          <div
+            class="absolute inset-0 z-0 bg-gradient-to-br from-sage-400 via-transparent to-warm-400 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none"
+            style="transform: scale(1.75);"
+          ></div>
+
+          <!-- Inner Card Container -->
+          <div class="relative z-10 w-full h-full flex flex-col justify-between overflow-hidden rounded-[14px] bg-forest-900 transition-colors duration-500 group-hover:bg-forest-900/95 flex-1">
+<!-- Thumbnail Image -->
           <div class="relative h-48 overflow-hidden border-b border-forest-700/80 bg-forest-950">
             <img
               :src="project.thumbnail_url || project.thumbnail || 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80'"
@@ -103,7 +110,8 @@
               </div>
             </div>
           </div>
-        </GlassCard>
+          </div>
+        </div>
       </div>
     </SectionContainer>
 

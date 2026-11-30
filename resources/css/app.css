@@ -113,13 +113,15 @@
   z-index: 1 !important;
   background-color: #0C201E !important; /* Dark Obsidian Forest */
   border-radius: 100% !important;
-  transform: translate(150%, 150%) scale(2.5) !important;
-  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transform: translate(160%, 220%) scale(2.5) !important;
+  opacity: 0 !important;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease !important;
   pointer-events: none !important;
 }
 
 .btn-sweep-primary:hover:not(:disabled):not([disabled])::before {
   transform: translate(0%, 0%) scale(2.5) !important;
+  opacity: 1 !important;
 }
 
 .btn-sweep-primary:hover:not(:disabled):not([disabled]) span,

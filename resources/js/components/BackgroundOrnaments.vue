@@ -8,11 +8,9 @@
     <div class="absolute top-1/3 -right-40 w-[36rem] h-[36rem] rounded-full bg-sage-400/10 blur-[160px]"></div>
     <div class="absolute bottom-10 left-1/4 w-[34rem] h-[34rem] rounded-full bg-warm-400/10 blur-[160px]"></div>
 
-    <!-- Mode 1: Topographic Contour Lines with Traveling Luminous Beams (Adapted to Current Background) -->
+    <!-- Topographic Contour Lines with Traveling Luminous Beams -->
     <svg
-      v-if="bgMode === 'topography' || bgMode === 'hybrid'"
-      class="absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-700"
-      :class="bgMode === 'hybrid' ? 'opacity-70' : 'opacity-100'"
+      class="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-100"
       viewBox="0 0 1440 900"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -53,7 +51,7 @@
       </defs>
 
       <!-- Static Base Topographic Contour Curves -->
-      <g stroke="#8EB69B" stroke-width="1.2" opacity="0.065" stroke-linecap="round">
+      <g stroke="#8EB69B" stroke-width="1.2" opacity="0.07" stroke-linecap="round">
         <path d="M -100 160 C 220 230, 480 110, 800 180 C 1120 250, 1300 130, 1600 200" />
         <path d="M -80 300 C 240 380, 520 240, 840 320 C 1140 400, 1320 260, 1620 340" />
         <path d="M -120 450 C 200 540, 500 360, 820 460 C 1120 560, 1310 410, 1640 490" />
@@ -95,115 +93,30 @@
           class="topo-beam topo-beam-3"
         />
 
-        <!-- Beam 4: Pulsing orbit around Ridge 1 -->
+        <!-- Beam 4: Pulsing Circulation on Elevation Ridge -->
         <path
           d="M 460 260 C 570 190, 710 220, 750 290 C 790 360, 680 420, 560 400 C 440 380, 390 310, 460 260 Z"
           stroke="url(#beam-grad-sage)"
-          stroke-width="2"
+          stroke-width="1.8"
           filter="url(#glow-sage)"
           class="topo-beam topo-beam-orbit-1"
         />
 
-        <!-- Beam 5: Pulsing orbit around Ridge 2 (Warm Amber) -->
+        <!-- Beam 5: Amber circulation on Lower Ridge -->
         <path
           d="M 960 570 C 1070 500, 1200 530, 1240 610 C 1280 690, 1180 750, 1070 740 C 960 720, 910 640, 960 570 Z"
           stroke="url(#beam-grad-amber)"
-          stroke-width="2"
+          stroke-width="1.8"
           filter="url(#glow-amber)"
           class="topo-beam topo-beam-orbit-2"
         />
       </g>
     </svg>
-
-    <!-- Mode 2: Dark Architectural Grid with Laser Grid Beams (Like the Video, Aligned with Theme) -->
-    <div
-      v-if="bgMode === 'grid' || bgMode === 'hybrid'"
-      class="absolute inset-0 pointer-events-none transition-opacity duration-700"
-      :class="bgMode === 'hybrid' ? 'opacity-40' : 'opacity-100'"
-    >
-      <!-- Base Grid Lines -->
-      <div
-        class="absolute inset-0 opacity-[0.06] bg-[linear-gradient(to_right,#8EB69B_1px,transparent_1px),linear-gradient(to_bottom,#8EB69B_1px,transparent_1px)] bg-[size:4.5rem_4.5rem] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,#000_60%,transparent_100%)]"
-      ></div>
-
-      <!-- Traveling Grid Beams (SVG Overlay with Vertical & Horizontal Laser Pulses) -->
-      <svg
-        class="absolute inset-0 w-full h-full pointer-events-none [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_50%,transparent_100%)]"
-        viewBox="0 0 1440 900"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        preserveAspectRatio="xMidYMid slice"
-      >
-        <defs>
-          <linearGradient id="grid-beam-v-sage" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#8EB69B" stop-opacity="0" />
-            <stop offset="70%" stop-color="#8EB69B" stop-opacity="0.8" />
-            <stop offset="100%" stop-color="#DAF1DE" stop-opacity="1" />
-          </linearGradient>
-          <linearGradient id="grid-beam-v-amber" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#D4A574" stop-opacity="0" />
-            <stop offset="70%" stop-color="#D4A574" stop-opacity="0.8" />
-            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1" />
-          </linearGradient>
-          <linearGradient id="grid-beam-h-sage" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#8EB69B" stop-opacity="0" />
-            <stop offset="70%" stop-color="#8EB69B" stop-opacity="0.8" />
-            <stop offset="100%" stop-color="#DAF1DE" stop-opacity="1" />
-          </linearGradient>
-        </defs>
-
-        <!-- Vertical Traveling Beams -->
-        <line x1="288" y1="0" x2="288" y2="900" stroke="url(#grid-beam-v-sage)" stroke-width="2" class="grid-beam-v grid-beam-v1" />
-        <line x1="720" y1="0" x2="720" y2="900" stroke="url(#grid-beam-v-amber)" stroke-width="2.2" class="grid-beam-v grid-beam-v2" />
-        <line x1="1152" y1="0" x2="1152" y2="900" stroke="url(#grid-beam-v-sage)" stroke-width="2" class="grid-beam-v grid-beam-v3" />
-
-        <!-- Horizontal Traveling Beams -->
-        <line x1="0" y1="216" x2="1440" y2="216" stroke="url(#grid-beam-h-sage)" stroke-width="2" class="grid-beam-h grid-beam-h1" />
-        <line x1="0" y1="576" x2="1440" y2="576" stroke="url(#grid-beam-h-sage)" stroke-width="2" class="grid-beam-h grid-beam-h2" />
-      </svg>
-    </div>
-
-    <!-- Interactive Background Mode Switcher (Discreet Floating Control) -->
-    <div class="fixed bottom-4 right-4 z-50 pointer-events-auto">
-      <div class="bg-forest-900/90 border border-forest-700/80 rounded-full p-1 shadow-elevated backdrop-blur-md flex items-center gap-1 text-[11px] font-mono">
-        <button
-          v-for="mode in modes"
-          :key="mode.id"
-          type="button"
-          @click="setMode(mode.id)"
-          class="px-2.5 py-1 rounded-full transition-all duration-200"
-          :class="bgMode === mode.id ? 'bg-warm-400 text-forest-950 font-bold shadow-sm' : 'text-sage-400/80 hover:text-mint-100'"
-          :title="mode.desc"
-        >
-          {{ mode.label }}
-        </button>
-      </div>
-    </div>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
-
-const bgMode = ref('topography');
-
-const modes = [
-  { id: 'topography', label: 'Topografi Beam', desc: 'Garis kontur topografi organik dengan kilau cahaya mengalir (Sesuai background Anda saat ini)' },
-  { id: 'grid', label: 'Grid Beam', desc: 'Grid arsitektural presisi dengan laser beam mengalir (Sesuai video Hover.dev)' },
-  { id: 'hybrid', label: 'Hybrid', desc: 'Kombinasi Grid halus + Topografi berkilau' },
-];
-
-onMounted(() => {
-  const saved = localStorage.getItem('portfolio_bg_beam_mode');
-  if (saved && ['topography', 'grid', 'hybrid'].includes(saved)) {
-    bgMode.value = saved;
-  }
-});
-
-const setMode = (mode) => {
-  bgMode.value = mode;
-  localStorage.setItem('portfolio_bg_beam_mode', mode);
-};
+// Background locked to Topografi Beam permanently
 </script>
 
 <style scoped>
@@ -271,52 +184,6 @@ const setMode = (mode) => {
   0% { stroke-dashoffset: 1300; opacity: 0; }
   15% { opacity: 0.85; }
   85% { opacity: 0.85; }
-  100% { stroke-dashoffset: 0; opacity: 0; }
-}
-
-/* Grid Beams (Laser pulses traveling along straight grid lines) */
-.grid-beam-v {
-  stroke-dasharray: 120 1800;
-  stroke-dashoffset: 1920;
-}
-
-.grid-beam-v1 {
-  animation: travel-grid-v 6.5s ease-in-out infinite 0.5s;
-}
-
-.grid-beam-v2 {
-  stroke-dasharray: 160 1800;
-  animation: travel-grid-v 8.5s ease-in-out infinite 3s;
-}
-
-.grid-beam-v3 {
-  animation: travel-grid-v 7.5s ease-in-out infinite 5s;
-}
-
-.grid-beam-h {
-  stroke-dasharray: 140 2400;
-  stroke-dashoffset: 2540;
-}
-
-.grid-beam-h1 {
-  animation: travel-grid-h 8s ease-in-out infinite 1.5s;
-}
-
-.grid-beam-h2 {
-  animation: travel-grid-h 10s ease-in-out infinite 4s;
-}
-
-@keyframes travel-grid-v {
-  0% { stroke-dashoffset: 1920; opacity: 0; }
-  15% { opacity: 0.95; }
-  85% { opacity: 0.95; }
-  100% { stroke-dashoffset: 0; opacity: 0; }
-}
-
-@keyframes travel-grid-h {
-  0% { stroke-dashoffset: 2540; opacity: 0; }
-  15% { opacity: 0.9; }
-  85% { opacity: 0.9; }
   100% { stroke-dashoffset: 0; opacity: 0; }
 }
 </style>

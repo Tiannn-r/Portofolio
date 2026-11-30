@@ -129,11 +129,38 @@
             :href="item.url"
             target="_blank"
             rel="noopener noreferrer"
-            class="group bg-forest-900/90 border border-forest-700 hover:border-warm-400 rounded-xl p-3.5 flex items-center justify-between transition-all duration-200 hover:-translate-y-0.5 hover:bg-forest-800/90 shadow-sm cursor-pointer"
+            class="group relative overflow-hidden bg-forest-900/90 border border-forest-700 hover:border-warm-400/80 rounded-xl p-3.5 flex items-center justify-between transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg cursor-pointer"
           >
-            <div class="flex items-center gap-3 min-w-0">
+            <!-- Hover.dev Sliding Background Layer -->
+            <div class="absolute inset-0 z-0 bg-gradient-to-r from-forest-800 to-forest-700/90 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out pointer-events-none"></div>
+
+            <!-- Hover.dev Giant Watermark Icon in Top-Right -->
+            <div class="absolute z-10 -top-4 -right-4 text-forest-700/20 group-hover:text-warm-400/15 group-hover:rotate-12 group-hover:scale-110 transition-all duration-300 pointer-events-none select-none">
+              <!-- Custom Uploaded or URL Logo -->
+              <img
+                v-if="item.logo_file_url || (item.logo_source === 'url' && item.logo_url)"
+                :src="item.logo_file_url || item.logo_url"
+                :alt="item.name"
+                class="w-16 h-16 object-contain opacity-25 filter grayscale invert"
+              />
+              <!-- Preset LinkedIn -->
+              <svg v-else-if="item.platform.includes('linkedin')" class="w-16 h-16 fill-current" viewBox="0 0 24 24">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+              <!-- Preset WhatsApp -->
+              <svg v-else-if="item.platform.includes('whatsapp')" class="w-16 h-16 fill-current" viewBox="0 0 24 24">
+                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.78 14.07c-.24.68-1.4 1.27-1.93 1.32-.49.05-1.13.07-1.83-.16-.43-.14-.99-.33-1.7-.64-3-1.3-4.96-4.32-5.11-4.52-.15-.2-1.22-1.63-1.22-3.1 0-1.48.77-2.2 1.04-2.5.28-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.69.52.25.6.86 2.1.94 2.25.07.16.12.35.02.55-.1.2-.15.33-.3.51-.15.18-.32.4-.46.54-.15.15-.31.32-.13.63.18.31.8 1.32 1.72 2.14 1.18 1.05 2.17 1.38 2.48 1.53.31.15.49.13.67-.08.19-.21.79-.92 1-.1.23.21.37.13.62.24.25.11 1.58.74 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/>
+              </svg>
+              <!-- Preset Email / Gmail -->
+              <svg v-else-if="item.platform.includes('email') || item.platform.includes('gmail')" class="w-16 h-16 fill-current" viewBox="0 0 24 24">
+                <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/>
+              </svg>
+            </div>
+
+            <!-- Foreground Content (z-20) -->
+            <div class="relative z-20 flex items-center gap-3 min-w-0">
               <!-- Platform Logo / Icon -->
-              <div class="w-10 h-10 rounded-lg bg-forest-950 border border-forest-700 flex items-center justify-center text-sage-400 group-hover:text-warm-400 group-hover:border-warm-400/60 transition-colors shrink-0 overflow-hidden p-2">
+              <div class="w-10 h-10 rounded-lg bg-forest-950/80 border border-forest-700 flex items-center justify-center text-sage-400 group-hover:text-warm-400 group-hover:border-warm-400/60 transition-colors shrink-0 overflow-hidden p-2">
                 <!-- Custom Uploaded or URL Logo -->
                 <img
                   v-if="item.logo_file_url || (item.logo_source === 'url' && item.logo_url)"
@@ -153,10 +180,6 @@
                 <svg v-else-if="item.platform.includes('email') || item.platform.includes('gmail')" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
                   <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/>
                 </svg>
-                <!-- Default / Link Icon -->
-                <svg v-else class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-                </svg>
               </div>
 
               <!-- Content: Hanya Judul Platform Saja (Email, LinkedIn, WhatsApp) -->
@@ -167,8 +190,8 @@
               </div>
             </div>
 
-            <!-- Arrow -->
-            <svg class="w-4 h-4 text-sage-400/50 group-hover:text-warm-400 group-hover:translate-x-0.5 transition-all shrink-0 ml-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <!-- Foreground Arrow (z-20) -->
+            <svg class="relative z-20 w-4 h-4 text-sage-400/50 group-hover:text-warm-400 group-hover:translate-x-1.5 transition-all duration-300 shrink-0 ml-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </a>
