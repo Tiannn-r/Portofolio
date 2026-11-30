@@ -1,51 +1,27 @@
 <template>
-  <div class="relative w-full flex flex-col items-center justify-center select-none py-2">
+  <div class="relative w-full flex flex-col items-center justify-center select-none py-3">
     <!-- Orbit Canvas Stage -->
     <div
-      class="orbit-stage relative w-[290px] h-[290px] sm:w-[350px] sm:h-[350px] flex items-center justify-center overflow-visible"
+      class="orbit-stage relative w-[290px] h-[290px] sm:w-[340px] sm:h-[340px] flex items-center justify-center overflow-visible"
     >
-      <!-- Background Ambient Glow -->
-      <div class="absolute inset-0 rounded-full bg-forest-900/40 blur-2xl pointer-events-none"></div>
-
-      <!-- Outer Orbit Track (Dashed Ring) -->
+      <!-- Center Core: Natural Clean Photo Frame (NO ping/radar AI slop) -->
       <div
-        class="absolute rounded-full border border-dashed border-forest-700/50 pointer-events-none transition-colors duration-500"
-        :style="{
-          width: `${outerRadius * 2}px`,
-          height: `${outerRadius * 2}px`,
-        }"
-      ></div>
-
-      <!-- Inner Orbit Track (Dashed Ring) -->
-      <div
-        class="absolute rounded-full border border-dashed border-forest-700/70 pointer-events-none transition-colors duration-500"
-        :style="{
-          width: `${innerRadius * 2}px`,
-          height: `${innerRadius * 2}px`,
-        }"
-      ></div>
-
-      <!-- Center Logo / Monogram Core -->
-      <div
-        class="relative z-30 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-forest-950 border-2 border-warm-400 shadow-[0_0_25px_rgba(212,165,116,0.35)] flex items-center justify-center overflow-hidden p-1.5 transition-transform duration-500 hover:scale-110 cursor-pointer"
+        class="relative z-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-warm-400/90 shadow-[0_0_20px_rgba(212,165,116,0.2)] overflow-hidden bg-forest-950 p-1"
         :title="profile?.name || 'Muhamad Ibnhu'"
       >
         <img
           v-if="centerLogoUrl && !logoFailed"
           :src="centerLogoUrl"
-          :alt="profile?.name || 'Logo'"
+          :alt="profile?.name || 'Foto'"
           class="w-full h-full object-cover rounded-full"
           @error="logoFailed = true"
         />
-        <div v-else class="w-full h-full flex flex-col items-center justify-center font-bold text-warm-400 font-mono text-base tracking-tighter">
+        <div v-else class="w-full h-full flex items-center justify-center font-bold text-warm-400 font-mono text-base">
           <span>MI</span>
         </div>
-
-        <!-- Glowing Central Pulse Ring -->
-        <div class="absolute inset-0 rounded-full border border-warm-400/40 animate-ping pointer-events-none opacity-40"></div>
       </div>
 
-      <!-- Inner Orbit Items (Primary Skills - Clockwise) -->
+      <!-- Inner Orbit Items: Natural clean logos (NO circular bubble containers), with direct hover tooltip -->
       <div
         v-for="(skill, idx) in innerSkills"
         :key="skill.id || skill.name || idx"
@@ -53,14 +29,12 @@
         :style="{
           '--angle': `${(idx * (360 / Math.max(innerSkills.length, 1)))}deg`,
           '--radius': `${innerRadius}px`,
-          '--duration': '26s',
+          '--duration': '28s',
         }"
         @mouseenter="hoveredSkill = skill"
         @mouseleave="hoveredSkill = null"
       >
-        <div
-          class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-forest-900/95 border border-forest-700/90 group-hover/item:border-warm-400 flex items-center justify-center p-2 shadow-lg transition-all duration-300 group-hover/item:scale-125 group-hover/item:shadow-[0_0_16px_rgba(212,165,116,0.45)] cursor-pointer bg-clip-padding backdrop-blur-sm"
-        >
+        <div class="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center cursor-pointer transition-transform duration-300 group-hover/item:scale-125">
           <!-- SVG Icon -->
           <div
             v-if="skill.icon && skill.icon.trim().startsWith('<svg')"
@@ -72,14 +46,24 @@
             v-else
             :src="getSkillIcon(skill)"
             :alt="skill.name"
-            class="w-full h-full object-contain"
+            class="w-full h-full object-contain filter drop-shadow-sm"
             loading="lazy"
             @error="onSkillIconError($event, skill)"
           />
+
+          <!-- Direct Floating Tooltip (Shows directly on the skill when hovering) -->
+          <transition name="fade-tip">
+            <div
+              v-if="hoveredSkill === skill"
+              class="absolute bottom-[calc(100%+8px)] left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-forest-950 border border-forest-700 text-xs font-semibold text-mint-100 whitespace-nowrap shadow-xl pointer-events-none z-50 flex items-center"
+            >
+              {{ skill.name }}
+            </div>
+          </transition>
         </div>
       </div>
 
-      <!-- Outer Orbit Items (Secondary Skills - Counter-Clockwise) -->
+      <!-- Outer Orbit Items: Natural clean logos (NO circular bubble containers), with direct hover tooltip -->
       <div
         v-for="(skill, idx) in outerSkills"
         :key="skill.id || skill.name || idx"
@@ -87,14 +71,12 @@
         :style="{
           '--angle': `${(idx * (360 / Math.max(outerSkills.length, 1)))}deg`,
           '--radius': `${outerRadius}px`,
-          '--duration': '36s',
+          '--duration': '38s',
         }"
         @mouseenter="hoveredSkill = skill"
         @mouseleave="hoveredSkill = null"
       >
-        <div
-          class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-forest-900/95 border border-forest-700/80 group-hover/item:border-sage-400 flex items-center justify-center p-2 shadow-md transition-all duration-300 group-hover/item:scale-125 group-hover/item:shadow-[0_0_16px_rgba(142,182,155,0.4)] cursor-pointer bg-clip-padding backdrop-blur-sm"
-        >
+        <div class="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center cursor-pointer transition-transform duration-300 group-hover/item:scale-125">
           <!-- SVG Icon -->
           <div
             v-if="skill.icon && skill.icon.trim().startsWith('<svg')"
@@ -106,32 +88,22 @@
             v-else
             :src="getSkillIcon(skill)"
             :alt="skill.name"
-            class="w-full h-full object-contain"
+            class="w-full h-full object-contain filter drop-shadow-sm"
             loading="lazy"
             @error="onSkillIconError($event, skill)"
           />
+
+          <!-- Direct Floating Tooltip (Shows directly on the skill when hovering) -->
+          <transition name="fade-tip">
+            <div
+              v-if="hoveredSkill === skill"
+              class="absolute bottom-[calc(100%+8px)] left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-forest-950 border border-forest-700 text-xs font-semibold text-mint-100 whitespace-nowrap shadow-xl pointer-events-none z-50 flex items-center"
+            >
+              {{ skill.name }}
+            </div>
+          </transition>
         </div>
       </div>
-    </div>
-
-    <!-- Active / Hovered Skill Highlight Pill Indicator -->
-    <div class="mt-3 flex flex-col items-center justify-center h-8">
-      <transition name="fade-badge" mode="out-in">
-        <div
-          v-if="hoveredSkill"
-          :key="hoveredSkill.name"
-          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-900/90 border border-warm-400/80 shadow-md text-xs font-semibold text-mint-100 tracking-wide font-mono animate-fade-in"
-        >
-          <span class="w-1.5 h-1.5 rounded-full bg-warm-400 animate-pulse"></span>
-          <span>{{ hoveredSkill.name }}</span>
-        </div>
-        <div
-          v-else
-          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] text-sage-400/75 font-mono"
-        >
-          <span>Arahkan kursor untuk melihat keahlian</span>
-        </div>
-      </transition>
     </div>
   </div>
 </template>
@@ -168,8 +140,8 @@ onUnmounted(() => {
 
 // Dynamic radii for mobile vs desktop
 const isMobile = computed(() => windowWidth.value < 640);
-const innerRadius = computed(() => (isMobile.value ? 72 : 92));
-const outerRadius = computed(() => (isMobile.value ? 120 : 150));
+const innerRadius = computed(() => (isMobile.value ? 75 : 92));
+const outerRadius = computed(() => (isMobile.value ? 122 : 148));
 
 const centerLogoUrl = computed(() => {
   return props.profile?.hero_image_url ||
@@ -179,7 +151,7 @@ const centerLogoUrl = computed(() => {
          '/storage/profile/vBfVcc3JaeCdZUCrq0THNsz7xsvdZuvxhR1Sh5bO.jpg';
 });
 
-// Official Devicon map for guaranteed 100% reliable icon resolution
+// Official Devicon map for clean official tech icons
 const deviconMap = {
   laravel: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg',
   html: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg',
@@ -266,8 +238,7 @@ const outerSkills = computed(() => {
 
 <style scoped>
 /*
- * Magic UI Inspired Orbiting Circles
- * Continuous circular revolution with automatic counter-rotation (stays upright)
+ * Clean, natural circular orbit with automatic counter-rotation (stays upright)
  */
 .orbit-stage:hover .orbit-item {
   animation-play-state: paused;
@@ -277,15 +248,16 @@ const outerSkills = computed(() => {
   position: absolute;
   top: 50%;
   left: 50%;
-  margin-top: -20px;
-  margin-left: -20px;
-  width: 40px;
-  height: 40px;
+  margin-top: -18px;
+  margin-left: -18px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
   pointer-events: auto;
   will-change: transform;
+  z-index: 15;
 }
 
 @keyframes orbit-clockwise {
@@ -307,25 +279,25 @@ const outerSkills = computed(() => {
 }
 
 .orbit-inner-item {
-  animation: orbit-clockwise var(--duration, 26s) linear infinite;
+  animation: orbit-clockwise var(--duration, 28s) linear infinite;
 }
 
 .orbit-outer-item {
-  animation: orbit-counter-clockwise var(--duration, 36s) linear infinite;
+  animation: orbit-counter-clockwise var(--duration, 38s) linear infinite;
 }
 
-.fade-badge-enter-active,
-.fade-badge-leave-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
+.fade-tip-enter-active,
+.fade-tip-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.fade-badge-enter-from {
+.fade-tip-enter-from {
   opacity: 0;
-  transform: translateY(4px);
+  transform: translateX(-50%) translateY(4px);
 }
 
-.fade-badge-leave-to {
+.fade-tip-leave-to {
   opacity: 0;
-  transform: translateY(-4px);
+  transform: translateX(-50%) translateY(-2px);
 }
 </style>
