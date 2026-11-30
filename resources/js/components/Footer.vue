@@ -15,7 +15,7 @@
       <button
         @click="scrollToTop"
         type="button"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-forest-900 border border-forest-700 hover:border-warm-400 text-sage-400 hover:text-mint-100 transition-all text-xs font-mono active:scale-95 cursor-pointer"
+        class="btn-sweep btn-sweep-secondary inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-forest-900 border border-forest-700 hover:border-sage-400 text-sage-400 text-xs font-mono active:scale-95 cursor-pointer"
       >
         <span>Kembali ke Atas</span>
         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

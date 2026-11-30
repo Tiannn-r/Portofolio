@@ -5,7 +5,7 @@
     :href="href"
     :type="isButton ? type : null"
     :disabled="disabled || loading"
-    class="inline-flex items-center justify-center gap-2 font-semibold tracking-wide rounded-full transition-all duration-200 focus:outline-none select-none disabled:opacity-50 disabled:cursor-not-allowed group"
+    class="btn-sweep inline-flex items-center justify-center gap-2 font-semibold tracking-wide rounded-full select-none disabled:opacity-50 disabled:cursor-not-allowed group relative overflow-hidden"
     :class="[
       variantClasses,
       sizeClasses,
@@ -15,7 +15,7 @@
     <!-- Loading Spinner -->
     <svg
       v-if="loading"
-      class="animate-spin -ml-1 mr-1.5 h-4 w-4 text-current"
+      class="animate-spin -ml-1 mr-1.5 h-4 w-4 text-current relative z-10"
       fill="none"
       viewBox="0 0 24 24"
     >
@@ -24,13 +24,17 @@
     </svg>
 
     <!-- Left Icon Slot -->
-    <slot name="icon-left" />
+    <span v-if="$slots['icon-left']" class="inline-flex items-center relative z-10">
+      <slot name="icon-left" />
+    </span>
 
     <!-- Button Text -->
-    <span><slot /></span>
+    <span class="relative z-10"><slot /></span>
 
     <!-- Right Icon Slot -->
-    <slot name="icon-right" />
+    <span v-if="$slots['icon-right']" class="inline-flex items-center relative z-10">
+      <slot name="icon-right" />
+    </span>
   </component>
 </template>
 
@@ -40,7 +44,7 @@ import { computed } from 'vue';
 const props = defineProps({
   variant: {
     type: String,
-    default: 'primary', // 'primary', 'secondary', 'glass', 'gradient', 'danger'
+    default: 'primary', // 'primary', 'secondary', 'glass', 'gradient', 'danger', 'ghost'
   },
   size: {
     type: String,
@@ -79,17 +83,19 @@ const isButton = computed(() => !props.to && !props.href);
 const variantClasses = computed(() => {
   switch (props.variant) {
     case 'primary':
-      return 'bg-warm-400 text-forest-950 font-semibold border border-warm-400 hover:bg-warm-500 hover:border-warm-500 shadow-md transition-all duration-200';
+      return 'btn-sweep-primary bg-warm-400 text-forest-950 font-semibold border border-warm-400 shadow-md';
     case 'secondary':
-      return 'bg-forest-900/90 border border-forest-700 text-mint-100 hover:border-sage-400 hover:text-mint-100 hover:bg-forest-800/80 transition-all duration-200';
+      return 'btn-sweep-secondary bg-forest-900/90 border border-forest-700 text-mint-100 hover:border-sage-400';
     case 'glass':
-      return 'bg-forest-800/80 border border-forest-700 text-sage-400 hover:border-sage-400 hover:text-mint-100 transition-all duration-200';
+      return 'btn-sweep-glass bg-forest-800/80 border border-forest-700 text-sage-400 hover:border-sage-400';
     case 'gradient':
-      return 'bg-warm-400 text-forest-950 font-semibold border border-warm-400 hover:bg-warm-500 hover:border-warm-500 shadow-md transition-all duration-200';
+      return 'btn-sweep-primary bg-warm-400 text-forest-950 font-semibold border border-warm-400 shadow-md';
     case 'danger':
-      return 'bg-forest-950 text-red-400 border border-red-500/40 hover:bg-red-950/80 hover:text-red-300';
+      return 'btn-sweep-danger bg-forest-950 text-red-400 border border-red-500/40 hover:border-red-400';
+    case 'ghost':
+      return 'btn-sweep-ghost bg-transparent border border-transparent text-sage-400 hover:border-forest-700';
     default:
-      return 'bg-warm-400 text-forest-950 font-semibold border border-warm-400 hover:bg-warm-500 hover:border-warm-500';
+      return 'btn-sweep-primary bg-warm-400 text-forest-950 font-semibold border border-warm-400';
   }
 });
 
@@ -111,4 +117,3 @@ const interactiveClasses = computed(() => {
     : 'hover:-translate-y-0.5 active:scale-95';
 });
 </script>
-

@@ -49,3 +49,92 @@
   animation: pulse-subtle 16s ease-in-out infinite reverse;
 }
 
+
+/* ========================================================
+   Interactive Swipe Button Animation
+   Wipe-in from left (origin 0 0), wipe-out to right (origin 100% 100%)
+   cubic-bezier(0.53, 0.21, 0, 1)
+   ======================================================== */
+.btn-sweep {
+  overflow: hidden !important;
+  position: relative !important;
+  isolation: isolate;
+  cursor: pointer;
+}
+
+.btn-sweep span,
+.btn-sweep svg,
+.btn-sweep [class*="icon"] {
+  position: relative;
+  z-index: 2;
+  transition: color 0.6s cubic-bezier(0.53, 0.21, 0, 1),
+              fill 0.6s cubic-bezier(0.53, 0.21, 0, 1),
+              stroke 0.6s cubic-bezier(0.53, 0.21, 0, 1);
+}
+
+.btn-sweep::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform: scaleX(0);
+  transform-origin: 100% 100%;
+  transition: transform 0.6s cubic-bezier(0.53, 0.21, 0, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn-sweep:hover:not(:disabled):not([disabled])::before {
+  transform-origin: 0 0;
+  transform: scaleX(1);
+}
+
+/* Variant Sweep Overlays (Theme Aligned) */
+/* Primary (Warm Amber: deepens to rich golden bronze) */
+.btn-sweep-primary::before {
+  background: linear-gradient(135deg, #C29362 0%, #A87442 100%);
+}
+.btn-sweep-primary:hover:not(:disabled):not([disabled]) span,
+.btn-sweep-primary:hover:not(:disabled):not([disabled]) svg {
+  color: #071615;
+}
+
+/* Secondary (Dark Forest Glass: sweeps with deep emerald surface) */
+.btn-sweep-secondary::before {
+  background: linear-gradient(135deg, #1D3D38 0%, #235347 100%);
+}
+.btn-sweep-secondary:hover:not(:disabled):not([disabled]) span,
+.btn-sweep-secondary:hover:not(:disabled):not([disabled]) svg {
+  color: #DAF1DE;
+}
+
+/* Glass */
+.btn-sweep-glass::before {
+  background: linear-gradient(135deg, #235347 0%, #1D3D38 100%);
+}
+.btn-sweep-glass:hover:not(:disabled):not([disabled]) span,
+.btn-sweep-glass:hover:not(:disabled):not([disabled]) svg {
+  color: #DAF1DE;
+}
+
+/* Danger */
+.btn-sweep-danger::before {
+  background: linear-gradient(135deg, #991B1B 0%, #7F1D1D 100%);
+}
+.btn-sweep-danger:hover:not(:disabled):not([disabled]) span,
+.btn-sweep-danger:hover:not(:disabled):not([disabled]) svg {
+  color: #FFFFFF;
+}
+
+/* Ghost */
+.btn-sweep-ghost::before {
+  background: rgba(29, 61, 56, 0.65);
+}
+.btn-sweep-ghost:hover:not(:disabled):not([disabled]) span,
+.btn-sweep-ghost:hover:not(:disabled):not([disabled]) svg {
+  color: #DAF1DE;
+}
