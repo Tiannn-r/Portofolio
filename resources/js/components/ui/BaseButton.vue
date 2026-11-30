@@ -83,7 +83,7 @@ const isButton = computed(() => !props.to && !props.href);
 const variantClasses = computed(() => {
   switch (props.variant) {
     case 'primary':
-      return 'btn-sweep-primary bg-warm-400 text-forest-950 font-semibold border border-warm-400 shadow-md';
+      return 'btn-sweep-primary bg-[#9E6E3D] text-white font-semibold border border-[#B8854E] shadow-md';
     case 'secondary':
       return 'btn-sweep-secondary bg-forest-900/90 border border-forest-700 text-mint-100 hover:border-sage-400';
     case 'glass':
@@ -95,7 +95,7 @@ const variantClasses = computed(() => {
     case 'ghost':
       return 'btn-sweep-ghost bg-transparent border border-transparent text-sage-400 hover:border-forest-700';
     default:
-      return 'btn-sweep-primary bg-warm-400 text-forest-950 font-semibold border border-warm-400';
+      return 'btn-sweep-primary bg-[#9E6E3D] text-white font-semibold border border-[#B8854E]';
   }
 });
 
