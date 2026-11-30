@@ -26,7 +26,7 @@
         >
           <!-- Rotating Shimmer Border Beam (Muter secara aktif di border dan terang saat di-hover) -->
           <div
-            class="card-shimmer-beam z-0 opacity-30 group-hover:opacity-100 transition-opacity duration-500"
+            class="card-shimmer-beam z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
           ></div>
 
           <!-- Inner Card Container -->

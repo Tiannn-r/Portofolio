@@ -27,16 +27,14 @@
               <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-forest-950/90 via-forest-950/40 to-transparent pointer-events-none"></div>
 
               <!-- Floating Role Badge -->
-              <div class="absolute bottom-2 inset-x-2 px-2 py-1 rounded-lg bg-forest-950/85 backdrop-blur-md border border-forest-700/70 text-[10px] font-medium text-mint-100 flex items-center justify-center gap-1.5 shadow-sm">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span class="truncate">{{ primaryRole }}</span>
+              <div class="absolute bottom-2 inset-x-2 px-2.5 py-1 rounded-lg bg-forest-950/85 backdrop-blur-md border border-forest-700/70 text-[10px] font-medium text-mint-100 text-center shadow-sm">
+                <span class="truncate block">{{ primaryRole }}</span>
               </div>
             </div>
 
             <!-- Content -->
             <div class="flex-1 flex flex-col text-center sm:text-left">
-              <div class="flex items-center justify-center sm:justify-start gap-1.5 mb-2 text-xs text-sage-400">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <div class="flex items-center justify-center sm:justify-start mb-2 text-xs text-sage-400">
                 <span>{{ profile?.location || 'Bandung, Indonesia' }}</span>
               </div>
               <h3 class="text-xl sm:text-2xl font-bold text-mint-100 mb-2.5 tracking-tight">
@@ -193,7 +191,7 @@
               >
                 <!-- Rotating Shimmer Border Beam (Muter secara aktif di border) -->
                 <div
-                  class="card-shimmer-beam z-0 opacity-25 group-hover:opacity-100 transition-opacity duration-500"
+                  class="card-shimmer-beam z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                 ></div>
 
                 <!-- Inner Skill Card Container -->

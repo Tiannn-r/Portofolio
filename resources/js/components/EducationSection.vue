@@ -36,7 +36,7 @@
             >
               <!-- Rotating Shimmer Border Beam (Muter secara aktif di border) -->
               <div
-                class="card-shimmer-beam z-0 opacity-25 group-hover:opacity-100 transition-opacity duration-500"
+                class="card-shimmer-beam z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
               ></div>
 
               <!-- Inner Card -->
@@ -103,15 +103,19 @@
             >
               <!-- Rotating Shimmer Border Beam (Muter secara aktif di border) -->
               <div
-                class="card-shimmer-beam z-0 opacity-25 group-hover:opacity-100 transition-opacity duration-500"
+                class="card-shimmer-beam z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
               ></div>
 
               <!-- Inner Card -->
               <div class="relative z-10 w-full h-full bg-forest-900/95 rounded-[10.5px] p-5 pl-14 transition-colors duration-200 group-hover:bg-forest-800/90">
-                <!-- Icon Indicator -->
-                <div class="w-8 h-8 rounded-full bg-forest-800 border border-forest-700 flex items-center justify-center text-sage-400 absolute left-4 top-5">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                <!-- Trophy Icon Indicator (Prestasi / Sertifikasi) -->
+                <div class="w-8 h-8 rounded-full bg-forest-800 border border-forest-700 flex items-center justify-center text-warm-400 group-hover:text-warm-300 absolute left-4 top-5 transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                    <path d="M4 22h16" />
+                    <path d="M10 14.66V17c0 .55-.45 1-1 1H8c-.55 0-1 .45-1 1v1h10v-1c0-.55-.45-1-1-1h-1c-.55 0-1-.45-1-1v-2.34" />
+                    <path d="M6 4h12v5a6 6 0 0 1-12 0V4z" />
                   </svg>
                 </div>
 
