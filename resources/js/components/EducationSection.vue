@@ -27,33 +27,41 @@
             </div>
           </div>
 
-          <!-- Vertical List of Education Cards -->
+          <!-- Vertical List of Education Cards with Rotating Shimmer Border Beam -->
           <div v-if="educationList.length" class="space-y-4">
             <div
               v-for="(item, idx) in educationList"
               :key="item.id || idx"
-              class="group bg-forest-900/90 border border-forest-700 hover:border-sage-400/70 rounded-xl p-5 hover:bg-forest-800/80 transition-colors duration-200 relative pl-14"
+              class="group relative overflow-hidden rounded-xl p-[1.5px] bg-forest-800/60 hover:shadow-xl transition-all duration-300"
             >
-              <!-- Icon Indicator -->
-              <div class="w-8 h-8 rounded-full bg-forest-800 border border-forest-700 flex items-center justify-center text-sage-400 absolute left-4 top-5">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                </svg>
-              </div>
+              <!-- Rotating Shimmer Border Beam (Muter secara aktif di border) -->
+              <div
+                class="card-shimmer-beam z-0 opacity-25 group-hover:opacity-100 transition-opacity duration-500"
+              ></div>
 
-              <!-- Content -->
-              <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-forest-950 text-sage-400 border border-forest-700/80 mb-1.5">
-                {{ item.period }}
-              </span>
-              <h4 class="text-base sm:text-lg font-bold text-mint-100 group-hover:text-sage-400 transition-colors">
-                {{ item.title }}
-              </h4>
-              <p class="text-xs font-semibold text-sage-400 mb-2">
-                {{ item.institution }}
-              </p>
-              <p class="text-xs sm:text-sm text-mint-100/75 leading-relaxed">
-                {{ item.description }}
-              </p>
+              <!-- Inner Card -->
+              <div class="relative z-10 w-full h-full bg-forest-900/95 rounded-[10.5px] p-5 pl-14 transition-colors duration-200 group-hover:bg-forest-800/90">
+                <!-- Icon Indicator -->
+                <div class="w-8 h-8 rounded-full bg-forest-800 border border-forest-700 flex items-center justify-center text-sage-400 absolute left-4 top-5">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                  </svg>
+                </div>
+
+                <!-- Content -->
+                <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-forest-950 text-sage-400 border border-forest-700/80 mb-1.5">
+                  {{ item.period }}
+                </span>
+                <h4 class="text-base sm:text-lg font-bold text-mint-100 group-hover:text-sage-400 transition-colors">
+                  {{ item.title }}
+                </h4>
+                <p class="text-xs font-semibold text-sage-400 mb-2">
+                  {{ item.institution }}
+                </p>
+                <p class="text-xs sm:text-sm text-mint-100/75 leading-relaxed">
+                  {{ item.description }}
+                </p>
+              </div>
             </div>
           </div>
           <div v-else class="py-10 px-4 text-center text-xs text-sage-400/60 bg-forest-900/40 rounded-xl border border-forest-700/40">
@@ -83,7 +91,7 @@
             </span>
           </div>
 
-          <!-- Vertical List of Certification Cards -->
+          <!-- Vertical List of Certification Cards with Rotating Shimmer Border Beam -->
           <div v-if="certificationList.length" class="space-y-4">
             <div
               v-for="(item, idx) in certificationList"
@@ -91,37 +99,45 @@
               @click="openCertificateModal(item)"
               role="button"
               tabindex="0"
-              class="group bg-forest-900/90 border border-forest-700 hover:border-sage-400/70 rounded-xl p-5 hover:bg-forest-800/80 transition-colors duration-200 relative pl-14 cursor-pointer"
+              class="group relative overflow-hidden rounded-xl p-[1.5px] bg-forest-800/60 hover:shadow-xl transition-all duration-300 cursor-pointer"
             >
-              <!-- Icon Indicator -->
-              <div class="w-8 h-8 rounded-full bg-forest-800 border border-forest-700 flex items-center justify-center text-sage-400 absolute left-4 top-5">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                </svg>
-              </div>
+              <!-- Rotating Shimmer Border Beam (Muter secara aktif di border) -->
+              <div
+                class="card-shimmer-beam z-0 opacity-25 group-hover:opacity-100 transition-opacity duration-500"
+              ></div>
 
-              <!-- Top Row: Period & Click hint -->
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-forest-950 text-sage-400 border border-forest-700/80 ring-1 ring-sage-400/10">
-                  {{ item.period }}
-                </span>
-                <span class="text-[11px] text-sage-400/70 group-hover:text-sage-400 flex items-center gap-1 transition-colors font-mono">
-                  <span>Lihat Detail</span>
-                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              <!-- Inner Card -->
+              <div class="relative z-10 w-full h-full bg-forest-900/95 rounded-[10.5px] p-5 pl-14 transition-colors duration-200 group-hover:bg-forest-800/90">
+                <!-- Icon Indicator -->
+                <div class="w-8 h-8 rounded-full bg-forest-800 border border-forest-700 flex items-center justify-center text-sage-400 absolute left-4 top-5">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                   </svg>
-                </span>
-              </div>
+                </div>
 
-              <h4 class="text-base sm:text-lg font-bold text-mint-100 group-hover:text-sage-400 transition-colors">
-                {{ item.title }}
-              </h4>
-              <p class="text-xs font-semibold text-sage-400 mb-2">
-                {{ item.institution }}
-              </p>
-              <p class="text-xs sm:text-sm text-mint-100/75 leading-relaxed line-clamp-2">
-                {{ item.description }}
-              </p>
+                <!-- Top Row: Period & Click hint -->
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-forest-950 text-sage-400 border border-forest-700/80 ring-1 ring-sage-400/10">
+                    {{ item.period }}
+                  </span>
+                  <span class="text-[11px] text-sage-400/70 group-hover:text-sage-400 flex items-center gap-1 transition-colors font-mono">
+                    <span>Lihat Detail</span>
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </span>
+                </div>
+
+                <h4 class="text-base sm:text-lg font-bold text-mint-100 group-hover:text-sage-400 transition-colors">
+                  {{ item.title }}
+                </h4>
+                <p class="text-xs font-semibold text-sage-400 mb-2">
+                  {{ item.institution }}
+                </p>
+                <p class="text-xs sm:text-sm text-mint-100/75 leading-relaxed line-clamp-2">
+                  {{ item.description }}
+                </p>
+              </div>
             </div>
           </div>
           <div v-else class="py-10 px-4 text-center text-xs text-sage-400/60 bg-forest-900/40 rounded-xl border border-forest-700/40">
