@@ -2,7 +2,7 @@
   <div class="relative w-full flex flex-col items-center justify-center select-none py-2">
     <!-- Orbit Canvas Stage -->
     <div
-      class="orbit-stage relative w-[310px] h-[310px] sm:w-[370px] sm:h-[370px] flex items-center justify-center overflow-visible"
+      class="orbit-stage relative w-[290px] h-[290px] sm:w-[350px] sm:h-[350px] flex items-center justify-center overflow-visible"
     >
       <!-- Background Ambient Glow -->
       <div class="absolute inset-0 rounded-full bg-forest-900/40 blur-2xl pointer-events-none"></div>
@@ -31,10 +31,11 @@
         :title="profile?.name || 'Muhamad Ibnhu'"
       >
         <img
-          v-if="centerLogoUrl"
+          v-if="centerLogoUrl && !logoFailed"
           :src="centerLogoUrl"
           :alt="profile?.name || 'Logo'"
           class="w-full h-full object-cover rounded-full"
+          @error="logoFailed = true"
         />
         <div v-else class="w-full h-full flex flex-col items-center justify-center font-bold text-warm-400 font-mono text-base tracking-tighter">
           <span>MI</span>
@@ -52,7 +53,7 @@
         :style="{
           '--angle': `${(idx * (360 / Math.max(innerSkills.length, 1)))}deg`,
           '--radius': `${innerRadius}px`,
-          '--duration': '28s',
+          '--duration': '26s',
         }"
         @mouseenter="hoveredSkill = skill"
         @mouseleave="hoveredSkill = null"
@@ -68,16 +69,13 @@
           ></div>
           <!-- Image Icon -->
           <img
-            v-else-if="skill.icon_url || skill.icon"
-            :src="skill.icon_url || skill.icon"
+            v-else
+            :src="getSkillIcon(skill)"
             :alt="skill.name"
             class="w-full h-full object-contain"
             loading="lazy"
+            @error="onSkillIconError($event, skill)"
           />
-          <!-- Fallback -->
-          <span v-else class="text-[10px] font-bold text-mint-100">
-            {{ skill.name.slice(0, 2) }}
-          </span>
         </div>
       </div>
 
@@ -89,7 +87,7 @@
         :style="{
           '--angle': `${(idx * (360 / Math.max(outerSkills.length, 1)))}deg`,
           '--radius': `${outerRadius}px`,
-          '--duration': '38s',
+          '--duration': '36s',
         }"
         @mouseenter="hoveredSkill = skill"
         @mouseleave="hoveredSkill = null"
@@ -105,22 +103,19 @@
           ></div>
           <!-- Image Icon -->
           <img
-            v-else-if="skill.icon_url || skill.icon"
-            :src="skill.icon_url || skill.icon"
+            v-else
+            :src="getSkillIcon(skill)"
             :alt="skill.name"
             class="w-full h-full object-contain"
             loading="lazy"
+            @error="onSkillIconError($event, skill)"
           />
-          <!-- Fallback -->
-          <span v-else class="text-[9px] font-bold text-mint-100">
-            {{ skill.name.slice(0, 2) }}
-          </span>
         </div>
       </div>
     </div>
 
     <!-- Active / Hovered Skill Highlight Pill Indicator -->
-    <div class="mt-4 flex flex-col items-center justify-center h-8">
+    <div class="mt-3 flex flex-col items-center justify-center h-8">
       <transition name="fade-badge" mode="out-in">
         <div
           v-if="hoveredSkill"
@@ -156,6 +151,7 @@ const props = defineProps({
 });
 
 const hoveredSkill = ref(null);
+const logoFailed = ref(false);
 const windowWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 1024);
 
 const updateWidth = () => {
@@ -172,27 +168,99 @@ onUnmounted(() => {
 
 // Dynamic radii for mobile vs desktop
 const isMobile = computed(() => windowWidth.value < 640);
-const innerRadius = computed(() => (isMobile.value ? 75 : 98));
-const outerRadius = computed(() => (isMobile.value ? 125 : 158));
+const innerRadius = computed(() => (isMobile.value ? 72 : 92));
+const outerRadius = computed(() => (isMobile.value ? 120 : 150));
 
 const centerLogoUrl = computed(() => {
   return props.profile?.hero_image_url ||
          props.profile?.avatar_url ||
          props.profile?.hero_image ||
+         props.profile?.about_image_url ||
          '/storage/profile/vBfVcc3JaeCdZUCrq0THNsz7xsvdZuvxhR1Sh5bO.jpg';
 });
 
-// Partition skills evenly across Inner Orbit (4-5 items) and Outer Orbit (remaining items)
+// Official Devicon map for guaranteed 100% reliable icon resolution
+const deviconMap = {
+  laravel: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg',
+  html: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg',
+  html5: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg',
+  css: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg',
+  css3: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg',
+  tailwind: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
+  'tailwind css': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
+  vue: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg',
+  'vue.js': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg',
+  javascript: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
+  js: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
+  php: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg',
+  'visual basic': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg',
+  vb: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg',
+  git: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
+  'git & github': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
+  github: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg',
+  mysql: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg',
+  sqlite: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg',
+  docker: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg',
+  react: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
+  next: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg',
+  'next.js': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg',
+};
+
+const defaultSkills = [
+  { name: 'Laravel', icon_url: deviconMap.laravel },
+  { name: 'HTML', icon_url: deviconMap.html },
+  { name: 'CSS', icon_url: deviconMap.css },
+  { name: 'Tailwind CSS', icon_url: deviconMap['tailwind css'] },
+  { name: 'Vue.js', icon_url: deviconMap['vue.js'] },
+  { name: 'JavaScript', icon_url: deviconMap.javascript },
+  { name: 'PHP', icon_url: deviconMap.php },
+  { name: 'Visual Basic', icon_url: deviconMap['visual basic'] },
+  { name: 'Git & GitHub', icon_url: deviconMap['git & github'] },
+  { name: 'MySQL', icon_url: deviconMap.mysql },
+  { name: 'SQLite', icon_url: deviconMap.sqlite },
+];
+
+const getSkillIcon = (skill) => {
+  if (skill.icon_url && skill.icon_url.startsWith('http')) {
+    return skill.icon_url;
+  }
+  if (skill.icon && skill.icon.startsWith('http')) {
+    return skill.icon;
+  }
+  const key = (skill.name || '').toLowerCase().trim();
+  if (deviconMap[key]) {
+    return deviconMap[key];
+  }
+  return skill.icon_url || skill.icon || deviconMap.laravel;
+};
+
+const onSkillIconError = (event, skill) => {
+  const key = (skill.name || '').toLowerCase().trim();
+  if (deviconMap[key] && event.target.src !== deviconMap[key]) {
+    event.target.src = deviconMap[key];
+  }
+};
+
+const activeSkills = computed(() => {
+  if (Array.isArray(props.skills) && props.skills.length > 0) {
+    return props.skills;
+  }
+  return defaultSkills;
+});
+
+// Partition skills evenly across Inner Orbit (5 items) and Outer Orbit (6 items)
 const innerSkills = computed(() => {
-  if (!props.skills || props.skills.length === 0) return [];
-  const count = Math.min(5, Math.ceil(props.skills.length / 2));
-  return props.skills.slice(0, count);
+  const list = activeSkills.value;
+  if (!list.length) return [];
+  const count = Math.min(5, Math.ceil(list.length / 2));
+  return list.slice(0, count);
 });
 
 const outerSkills = computed(() => {
-  if (!props.skills || props.skills.length === 0) return [];
-  const count = Math.min(5, Math.ceil(props.skills.length / 2));
-  return props.skills.slice(count);
+  const list = activeSkills.value;
+  if (!list.length) return [];
+  const count = Math.min(5, Math.ceil(list.length / 2));
+  return list.slice(count);
 });
 </script>
 
@@ -239,11 +307,11 @@ const outerSkills = computed(() => {
 }
 
 .orbit-inner-item {
-  animation: orbit-clockwise var(--duration, 28s) linear infinite;
+  animation: orbit-clockwise var(--duration, 26s) linear infinite;
 }
 
 .orbit-outer-item {
-  animation: orbit-counter-clockwise var(--duration, 38s) linear infinite;
+  animation: orbit-counter-clockwise var(--duration, 36s) linear infinite;
 }
 
 .fade-badge-enter-active,

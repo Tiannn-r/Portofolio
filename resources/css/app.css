@@ -96,7 +96,7 @@
 /* Variant Sweep Overlays (Theme Aligned) */
 /* Primary (Cream / Warm Amber Button) - Hover.dev Rounded Slide Button Transition
    Source: https://www.hover.dev/components/buttons#rounded-slide-button
-   Circular bubble (scale 2.5, rounded 100%) sliding in from bottom-right (150%, 150%) to (0%, 0%)
+   Slides smoothly from bottom (translateY 105%) to top (translateY 0%) with rounded-full geometry
 */
 .btn-sweep-primary {
   background-color: #0C201E !important;
@@ -104,27 +104,29 @@
   color: #D4A574 !important;
   position: relative !important;
   overflow: hidden !important;
-  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-              border-color 0.4s ease !important;
+  border-radius: 9999px !important;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease !important;
 }
 
 .btn-sweep-primary::before {
   content: "" !important;
   position: absolute !important;
   inset: 0 !important;
-  z-index: 1 !important;
-  background-color: #D4A574 !important; /* Solid Warm Amber */
-  border-radius: 100% !important;
-  transform-origin: center center !important;
-  transform: translate(200%, 200%) scale(2.5) !important;
-  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 9999px !important;
+  background-color: #D4A574 !important; /* Solid Cream / Warm Amber */
+  transform: translateY(105%) !important;
+  transform-origin: center bottom !important;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
   pointer-events: none !important;
-  /* 100% Solid, Tanpa Transparansi */
+  z-index: 1 !important;
 }
 
 .btn-sweep-primary:hover:not(:disabled):not([disabled])::before {
-  transform: translate(0%, 0%) scale(2.5) !important;
+  transform: translateY(0%) !important;
 }
 
 .btn-sweep-primary:hover:not(:disabled):not([disabled]) span,
@@ -135,8 +137,8 @@
 }
 
 .btn-sweep-primary:hover:not(:disabled):not([disabled]) {
-  transform: scale(1.04) !important;
-  box-shadow: 0 10px 25px rgba(212, 165, 116, 0.3) !important;
+  transform: translateY(-1px) scale(1.02) !important;
+  box-shadow: 0 8px 24px rgba(212, 165, 116, 0.35) !important;
 }
 
 .btn-sweep-secondary::before {
@@ -175,31 +177,39 @@
 }
 
 /* ========================================================
-   Rotating Shimmer Border Beam for Cards
+   Rotating Shimmer Border Beam for Cards (Hover.dev Shimmer Border Card)
    Laser beam traveling around rounded borders continuously
+   Active only when card is hovered
    ======================================================== */
 @keyframes card-border-spin {
   0% {
-    transform: rotate(0deg);
+    transform: translate(-50%, -50%) rotate(0deg);
   }
   100% {
-    transform: rotate(360deg);
+    transform: translate(-50%, -50%) rotate(360deg);
   }
 }
 
 .card-shimmer-beam {
   position: absolute;
-  inset: -200%;
+  top: 50%;
+  left: 50%;
+  width: 350%;
+  height: 350%;
+  transform: translate(-50%, -50%);
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    transparent 260deg,
-    #D4A574 310deg,
-    #8EB69B 345deg,
-    #DAF1DE 360deg
+    transparent 230deg,
+    rgba(212, 165, 116, 0.1) 260deg,
+    rgba(212, 165, 116, 0.7) 300deg,
+    #F4E2C7 340deg,
+    #DAF1DE 355deg,
+    #8EB69B 360deg
   );
-  animation: card-border-spin 4s linear infinite;
+  animation: card-border-spin 3.5s linear infinite;
   pointer-events: none;
+  will-change: transform;
 }
 
 

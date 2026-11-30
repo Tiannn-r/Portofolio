@@ -35,10 +35,9 @@
               v-reveal="{ type: 'fade-right', delay: 100 + (idx * 130), duration: 850, distance: '20px' }"
               class="group relative overflow-hidden rounded-xl p-[1.5px] bg-forest-800/60 hover:shadow-xl transition-all duration-300"
             >
-              <!-- Smooth Hover.dev Gradient Border Glow (Video 1 style) -->
+              <!-- Rotating Conic Shimmer Beam on Hover (Hover.dev Shimmer Border Card) -->
               <div
-                class="absolute inset-0 z-0 bg-gradient-to-br from-warm-400/60 via-warm-400/0 to-sage-400/60 opacity-0 transition-opacity duration-700 group-hover:opacity-100 pointer-events-none"
-                style="transform: scale(1.6);"
+                class="card-shimmer-beam z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
               ></div>
 
               <!-- Inner Card -->
@@ -104,10 +103,9 @@
               v-reveal="{ type: 'fade-left', delay: 120 + (idx * 130), duration: 850, distance: '20px' }"
               class="group relative overflow-hidden rounded-xl p-[1.5px] bg-forest-800/60 hover:shadow-xl transition-all duration-300 cursor-pointer"
             >
-              <!-- Smooth Hover.dev Gradient Border Glow (Video 1 style) -->
+              <!-- Rotating Conic Shimmer Beam on Hover (Hover.dev Shimmer Border Card) -->
               <div
-                class="absolute inset-0 z-0 bg-gradient-to-br from-warm-400/60 via-warm-400/0 to-sage-400/60 opacity-0 transition-opacity duration-700 group-hover:opacity-100 pointer-events-none"
-                style="transform: scale(1.6);"
+                class="card-shimmer-beam z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
               ></div>
 
               <!-- Inner Card -->

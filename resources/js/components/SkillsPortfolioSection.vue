@@ -31,10 +31,9 @@
               '--stagger-delay': `${idx * 120}ms`
             }"
           >
-          <!-- Smooth Hover.dev Gradient Border Glow (Video 1 style) -->
+          <!-- Rotating Conic Shimmer Beam on Hover (Hover.dev Shimmer Border Card) -->
           <div
-            class="absolute inset-0 z-0 bg-gradient-to-br from-warm-400/60 via-warm-400/0 to-sage-400/60 opacity-0 transition-opacity duration-700 group-hover:opacity-100 pointer-events-none"
-            style="transform: scale(1.6);"
+            class="card-shimmer-beam z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
           ></div>
 
           <!-- Inner Card Container -->

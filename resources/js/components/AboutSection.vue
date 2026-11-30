@@ -9,12 +9,13 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
       <!-- Left Column: About Me Card -->
       <div class="lg:col-span-7 flex flex-col" v-reveal="{ type: 'fade-right', delay: 40, duration: 700, distance: '24px' }">
-        <GlassCard
-          variant="primary"
-          class="h-full group p-6 sm:p-7 flex flex-col justify-between"
-          content-class="h-full flex flex-col justify-between"
-        >
-          <!-- Top Row: Photo + Narrative -->
+        <div class="group relative overflow-hidden rounded-2xl p-[1.5px] bg-forest-800/80 h-full flex flex-col transition-all duration-500 hover:shadow-2xl">
+          <!-- Rotating Conic Shimmer Beam on Hover (Hover.dev Shimmer Border Card) -->
+          <div class="card-shimmer-beam z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+          <!-- Inner Card Container -->
+          <div class="relative z-10 w-full h-full flex flex-col justify-between overflow-hidden rounded-[14.5px] bg-forest-900/95 p-6 sm:p-7">
+            <!-- Top Row: Photo + Narrative -->
           <div class="flex flex-col sm:flex-row gap-5 sm:gap-6 items-center sm:items-start relative z-10">
             <!-- Modern Portrait Photo Frame -->
             <div class="relative w-36 sm:w-44 aspect-[4/5] rounded-2xl overflow-hidden shrink-0 border border-forest-700/80 group-hover:border-sage-400/70 transition-all duration-300 shadow-md bg-forest-950">
@@ -167,22 +168,18 @@
               </a>
             </div>
           </div>
-        </GlassCard>
+        </div>
       </div>
+    </div>
 
-      <!-- Right Column: Orbiting Technical Skills (Video 2 Orbiting Circles style) -->
+    <!-- Right Column: Orbiting Technical Skills -->
       <div class="lg:col-span-5 flex flex-col" v-reveal="{ type: 'fade-left', delay: 120, duration: 900, distance: '24px' }">
-        <GlassCard
-          variant="secondary"
-          class="h-full flex flex-col justify-between p-6 sm:p-7 relative overflow-hidden group"
-        >
-          <!-- Smooth Hover.dev Gradient Border Glow (Video 1 style) -->
-          <div
-            class="absolute inset-0 z-0 bg-gradient-to-br from-warm-400/50 via-warm-400/0 to-sage-400/50 opacity-0 transition-opacity duration-700 group-hover:opacity-100 pointer-events-none"
-            style="transform: scale(1.6);"
-          ></div>
+        <div class="group relative overflow-hidden rounded-2xl p-[1.5px] bg-forest-800/80 h-full flex flex-col transition-all duration-500 hover:shadow-2xl">
+          <!-- Rotating Conic Shimmer Beam on Hover (Hover.dev Shimmer Border Card) -->
+          <div class="card-shimmer-beam z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-          <div class="relative z-10 flex flex-col h-full justify-between">
+          <!-- Inner Card Container -->
+          <div class="relative z-10 w-full h-full flex flex-col justify-between overflow-hidden rounded-[14.5px] bg-forest-900/95 p-6 sm:p-7">
             <div class="flex items-center justify-between mb-3">
               <h3 class="text-lg sm:text-xl font-bold text-mint-100 tracking-tight">
                 Keahlian Teknis
@@ -198,7 +195,7 @@
               :profile="profile"
             />
           </div>
-        </GlassCard>
+        </div>
       </div>
     </div>
   </SectionContainer>
@@ -207,7 +204,7 @@
 <script setup>
 import { ref, computed } from 'vue';
 import SectionContainer from './ui/SectionContainer.vue';
-import GlassCard from './ui/GlassCard.vue';
+import OrbitingSkills from './ui/OrbitingSkills.vue';
 
 const props = defineProps({
   profile: {
@@ -285,19 +282,25 @@ const socialMediaList = computed(() => {
 });
 
 const defaultTechSkills = [
-  { name: 'Laravel 11', percentage: 92, icon_url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg' },
-  { name: 'Vue.js 3', percentage: 88, icon_url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg' },
-  { name: 'Tailwind CSS', percentage: 95, icon_url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg' },
-  { name: 'MySQL', percentage: 85, icon_url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg' },
-  { name: 'PHP 8.5', percentage: 90, icon_url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg' },
-  { name: 'JavaScript', percentage: 89, icon_url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
-  { name: 'Git & GitHub', percentage: 87, icon_url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg' },
-  { name: 'Docker', percentage: 76, icon_url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg' },
+  { name: 'Laravel', icon_url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg' },
+  { name: 'HTML', icon_url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg' },
+  { name: 'CSS', icon_url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg' },
+  { name: 'Tailwind CSS', icon_url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg' },
+  { name: 'Vue.js', icon_url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg' },
+  { name: 'JavaScript', icon_url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
+  { name: 'PHP', icon_url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg' },
+  { name: 'Visual Basic', icon_url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg' },
+  { name: 'Git & GitHub', icon_url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg' },
+  { name: 'MySQL', icon_url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg' },
+  { name: 'SQLite', icon_url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg' },
 ];
 
 const technicalSkills = computed(() => {
-  if (props.skills?.technical_grid && props.skills.technical_grid.length > 0) {
+  if (Array.isArray(props.skills?.technical_grid) && props.skills.technical_grid.length > 0) {
     return props.skills.technical_grid;
+  }
+  if (Array.isArray(props.skills) && props.skills.length > 0) {
+    return props.skills;
   }
   return defaultTechSkills;
 });
