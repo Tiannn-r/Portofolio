@@ -3,7 +3,7 @@
     <!-- Standardized Section Heading -->
     <div v-if="hasHeader" class="text-center mb-10 max-w-3xl mx-auto px-4">
       <!-- Badge / Pill Tag Slot -->
-      <div v-if="$slots.badge || badge" class="mb-3">
+      <div v-if="$slots.badge || badge" class="mb-3" v-reveal="{ type: 'scale-up', delay: 0, duration: 500, distance: '10px' }">
         <slot name="badge">
           <span
             class="inline-block px-3 py-0.5 text-xs font-medium text-sage-400 bg-forest-900/90 border border-forest-700/80 rounded-full"
@@ -13,14 +13,14 @@
       </div>
 
       <!-- Title Slot -->
-      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-mint-100 tracking-tight">
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-mint-100 tracking-tight" v-reveal="{ type: 'fade-up', delay: 80, duration: 600, distance: '16px' }">
         <slot name="title">
           <span v-html="title"></span>
         </slot>
       </h2>
 
       <!-- Description Subtitle Slot -->
-      <p v-if="$slots.description || description" class="mt-2.5 text-xs sm:text-sm text-sage-400/80 leading-relaxed max-w-xl mx-auto">
+      <p v-if="$slots.description || description" class="mt-2.5 text-xs sm:text-sm text-sage-400/80 leading-relaxed max-w-xl mx-auto" v-reveal="{ type: 'fade-up', delay: 160, duration: 600, distance: '16px' }">
         <slot name="description">
           <span v-html="description"></span>
         </slot>

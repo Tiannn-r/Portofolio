@@ -8,7 +8,7 @@
       description="Kumpulan aplikasi web, mobile (Android), desktop, dan sistem perangkat lunak yang pernah saya bangun."
     >
       <!-- Category Filter Tabs (Sliding Glass Glider Radio Group) -->
-      <div class="flex items-center justify-center mb-10 px-4">
+      <div class="flex items-center justify-center mb-10 px-4" v-reveal="{ type: 'fade-up', delay: 40, duration: 600 }">
         <GlassRadioGroup
           v-model="selectedCategory"
           :options="categories"
@@ -20,8 +20,14 @@
       <!-- 3x2 Grid Display (6 Projects) with Hover.dev Shimmer Border Card -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div
-          v-for="project in filteredProjects"
+          v-for="(project, idx) in filteredProjects"
           :key="project.id || project.slug || project.title"
+          v-reveal="{
+            type: 'fade-up',
+            delay: 60 + ((idx % 3) * 90) + (Math.floor(idx / 3) * 120),
+            duration: 600,
+            distance: '24px'
+          }"
           class="group relative w-full overflow-hidden rounded-2xl bg-forest-800/80 p-[1.5px] transition-all duration-500 hover:scale-[1.01] hover:bg-forest-800/40 hover:shadow-2xl flex flex-col"
         >
           <!-- Rotating Shimmer Border Beam (Muter secara aktif di border dan terang saat di-hover) -->

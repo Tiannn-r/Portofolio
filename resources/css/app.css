@@ -201,3 +201,53 @@
   animation: card-border-spin 4s linear infinite;
   pointer-events: none;
 }
+
+
+/* ========================================================
+   Smooth Scroll Reveal Animations (GPU Accelerated)
+   Zero layout thrashing, ultra-fluid 60/120fps cubic-bezier motion
+   ======================================================== */
+.reveal-item {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition: opacity var(--reveal-duration, 650ms) cubic-bezier(0.16, 1, 0.3, 1),
+              transform var(--reveal-duration, 650ms) cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-fade-up {
+  transform: translateY(var(--reveal-distance, 20px));
+}
+
+.reveal-fade-down {
+  transform: translateY(calc(-1 * var(--reveal-distance, 20px)));
+}
+
+.reveal-fade-left {
+  transform: translateX(var(--reveal-distance, 24px));
+}
+
+.reveal-fade-right {
+  transform: translateX(calc(-1 * var(--reveal-distance, 24px)));
+}
+
+.reveal-scale-up {
+  transform: scale(0.93) translateY(var(--reveal-distance, 14px));
+}
+
+.reveal-fade {
+  transform: none;
+}
+
+.reveal-item.is-revealed {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

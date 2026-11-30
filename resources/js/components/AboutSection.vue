@@ -8,7 +8,7 @@
     <!-- 2 Column Layout -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
       <!-- Left Column: About Me Card -->
-      <div class="lg:col-span-7 flex flex-col">
+      <div class="lg:col-span-7 flex flex-col" v-reveal="{ type: 'fade-right', delay: 40, duration: 700, distance: '24px' }">
         <GlassCard
           variant="primary"
           class="h-full group p-6 sm:p-7 flex flex-col justify-between"
@@ -60,6 +60,7 @@
             <div :class="socialMediaList.length === 3 ? 'grid grid-cols-1 sm:grid-cols-3 gap-2.5' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5'">
               <a
                 v-for="(item, idx) in socialMediaList"
+                v-reveal="{ type: 'fade-up', delay: 200 + (idx * 70), duration: 500 }"
                 :key="idx"
                 :href="item.url"
                 target="_blank"
@@ -170,7 +171,7 @@
       </div>
 
       <!-- Right Column: Technical Skills Grid -->
-      <div class="lg:col-span-5 flex flex-col">
+      <div class="lg:col-span-5 flex flex-col" v-reveal="{ type: 'fade-left', delay: 120, duration: 700, distance: '24px' }">
         <GlassCard
           variant="secondary"
           class="h-full flex flex-col justify-between p-6 sm:p-7"
@@ -185,7 +186,8 @@
             <!-- Square Small Cards Grid with Rotating Shimmer Border Beam -->
             <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-3 gap-2.5">
               <div
-                v-for="skill in technicalSkills"
+                v-for="(skill, idx) in technicalSkills"
+                v-reveal="{ type: 'scale-up', delay: 180 + (idx * 35), duration: 450, distance: '10px' }"
                 :key="skill.id || skill.name"
                 class="group relative overflow-hidden rounded-xl p-[1.5px] bg-forest-800/60 hover:shadow-lg transition-all duration-300"
               >

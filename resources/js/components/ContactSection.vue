@@ -8,6 +8,7 @@
     <!-- Center Glassmorphism Contact Card -->
     <GlassCard
       variant="primary"
+      v-reveal="{ type: 'fade-up', delay: 40, duration: 700 }"
       class="max-w-3xl mx-auto relative overflow-hidden p-6 sm:p-8"
     >
       <!-- Feedback Alert Notification -->
@@ -112,6 +113,7 @@
             :href="item.url"
             target="_blank"
             rel="noopener noreferrer"
+            v-reveal="{ type: 'fade-up', delay: 120 + (idx * 80), duration: 550 }"
             class="group relative overflow-hidden bg-forest-900/90 border border-forest-700 hover:border-warm-400/80 rounded-xl p-3.5 flex items-center justify-between transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg cursor-pointer"
           >
             <!-- Hover.dev Sliding Background Layer -->

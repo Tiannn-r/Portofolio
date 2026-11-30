@@ -32,6 +32,7 @@
             <div
               v-for="(item, idx) in educationList"
               :key="item.id || idx"
+              v-reveal="{ type: 'fade-right', delay: 100 + (idx * 80), duration: 600, distance: '20px' }"
               class="group relative overflow-hidden rounded-xl p-[1.5px] bg-forest-800/60 hover:shadow-xl transition-all duration-300"
             >
               <!-- Rotating Shimmer Border Beam (Muter secara aktif di border) -->
@@ -70,7 +71,7 @@
         </div>
 
         <!-- Right Column: Certifications (Clickable Cards with Pop-up Modal) -->
-        <div class="flex flex-col">
+        <div class="flex flex-col" v-reveal="{ type: 'fade-left', delay: 100, duration: 700, distance: '24px' }">
           <!-- Column Header -->
           <div class="flex items-center justify-between mb-6 pb-3 border-b border-forest-700/60">
             <div class="flex items-center gap-3">
@@ -99,6 +100,7 @@
               @click="openCertificateModal(item)"
               role="button"
               tabindex="0"
+              v-reveal="{ type: 'fade-left', delay: 120 + (idx * 85), duration: 600, distance: '20px' }"
               class="group relative overflow-hidden rounded-xl p-[1.5px] bg-forest-800/60 hover:shadow-xl transition-all duration-300 cursor-pointer"
             >
               <!-- Rotating Shimmer Border Beam (Muter secara aktif di border) -->
