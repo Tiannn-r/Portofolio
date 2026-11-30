@@ -184,40 +184,48 @@
               </h3>
             </div>
 
-            <!-- Square Small Cards Grid -->
+            <!-- Square Small Cards Grid with Rotating Shimmer Border Beam -->
             <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-3 gap-2.5">
               <div
                 v-for="skill in technicalSkills"
                 :key="skill.id || skill.name"
-                class="bg-forest-900/90 border border-forest-700 hover:border-sage-400/80 rounded-xl p-2.5 flex flex-col items-center justify-center gap-2 hover:bg-forest-800/80 transition-colors duration-200 cursor-default"
+                class="group relative overflow-hidden rounded-xl p-[1.5px] bg-forest-800/60 hover:shadow-lg transition-all duration-300"
               >
-                <!-- Logo / Icon -->
-                <div class="w-9 h-9 rounded-lg bg-forest-950/90 p-1.5 flex items-center justify-center border border-forest-700/60">
-                  <!-- Inline SVG support -->
-                  <div
-                    v-if="skill.icon && skill.icon.trim().startsWith('<svg')"
-                    class="w-full h-full flex items-center justify-center [&>svg]:w-full [&>svg]:h-full [&>svg]:object-contain"
-                    v-html="skill.icon"
-                  ></div>
-                  <!-- Image URL / Uploaded File -->
-                  <img
-                    v-else-if="(skill.icon_url || skill.icon) && !brokenSkillIcons[skill.id || skill.name]"
-                    :src="skill.icon_url || skill.icon"
-                    :alt="skill.name"
-                    class="w-full h-full object-contain"
-                    loading="lazy"
-                    @error="brokenSkillIcons[skill.id || skill.name] = true"
-                  />
-                  <!-- Fallback Tech Icon -->
-                  <svg v-else class="w-4 h-4 text-sage-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                  </svg>
-                </div>
+                <!-- Rotating Shimmer Border Beam (Muter secara aktif di border) -->
+                <div
+                  class="card-shimmer-beam z-0 opacity-25 group-hover:opacity-100 transition-opacity duration-500"
+                ></div>
 
-                <!-- Skill Name -->
-                <span class="text-[11px] font-medium text-mint-100 text-center line-clamp-1">
-                  {{ skill.name }}
-                </span>
+                <!-- Inner Skill Card Container -->
+                <div class="relative z-10 w-full h-full bg-forest-900/95 rounded-[10.5px] p-2.5 flex flex-col items-center justify-center gap-2 transition-colors duration-200 group-hover:bg-forest-800/90 cursor-default">
+                  <!-- Logo / Icon -->
+                  <div class="w-9 h-9 rounded-lg bg-forest-950/90 p-1.5 flex items-center justify-center border border-forest-700/60">
+                    <!-- Inline SVG support -->
+                    <div
+                      v-if="skill.icon && skill.icon.trim().startsWith('<svg')"
+                      class="w-full h-full flex items-center justify-center [&>svg]:w-full [&>svg]:h-full [&>svg]:object-contain"
+                      v-html="skill.icon"
+                    ></div>
+                    <!-- Image URL / Uploaded File -->
+                    <img
+                      v-else-if="(skill.icon_url || skill.icon) && !brokenSkillIcons[skill.id || skill.name]"
+                      :src="skill.icon_url || skill.icon"
+                      :alt="skill.name"
+                      class="w-full h-full object-contain"
+                      loading="lazy"
+                      @error="brokenSkillIcons[skill.id || skill.name] = true"
+                    />
+                    <!-- Fallback Tech Icon -->
+                    <svg v-else class="w-4 h-4 text-sage-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    </svg>
+                  </div>
+
+                  <!-- Skill Name -->
+                  <span class="text-[11px] font-medium text-mint-100 text-center line-clamp-1">
+                    {{ skill.name }}
+                  </span>
+                </div>
               </div>
             </div>
           </div>

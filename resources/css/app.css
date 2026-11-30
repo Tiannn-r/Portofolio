@@ -173,3 +173,31 @@
 .btn-sweep-ghost:hover:not(:disabled):not([disabled]) svg {
   color: #DAF1DE;
 }
+
+/* ========================================================
+   Rotating Shimmer Border Beam for Cards
+   Laser beam traveling around rounded borders continuously
+   ======================================================== */
+@keyframes card-border-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.card-shimmer-beam {
+  position: absolute;
+  inset: -200%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 260deg,
+    #D4A574 310deg,
+    #8EB69B 345deg,
+    #DAF1DE 360deg
+  );
+  animation: card-border-spin 4s linear infinite;
+  pointer-events: none;
+}

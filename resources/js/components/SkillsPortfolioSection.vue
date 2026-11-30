@@ -24,10 +24,9 @@
           :key="project.id || project.slug || project.title"
           class="group relative w-full overflow-hidden rounded-2xl bg-forest-800/80 p-[1.5px] transition-all duration-500 hover:scale-[1.01] hover:bg-forest-800/40 hover:shadow-2xl flex flex-col"
         >
-          <!-- Shimmer Border Effect from Hover.dev (Theme Aligned: Sage & Warm Amber) -->
+          <!-- Rotating Shimmer Border Beam (Muter secara aktif di border dan terang saat di-hover) -->
           <div
-            class="absolute inset-0 z-0 bg-gradient-to-br from-sage-400 via-transparent to-warm-400 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none"
-            style="transform: scale(1.75);"
+            class="card-shimmer-beam z-0 opacity-30 group-hover:opacity-100 transition-opacity duration-500"
           ></div>
 
           <!-- Inner Card Container -->

@@ -69,14 +69,14 @@
         </div>
 
         <!-- Action Buttons -->
-        <div class="flex flex-col sm:flex-row items-center gap-3.5 pt-2">
-          <!-- Button 1: Kirim Pesan -->
+        <div class="pt-2">
+          <!-- Button: Kirim Pesan -->
           <BaseButton
             type="submit"
             variant="primary"
             size="lg"
             :loading="isSubmitting"
-            class="w-full sm:flex-1"
+            class="w-full"
           >
             <span>{{ isSubmitting ? 'Mengirim...' : 'Kirim Pesan' }}</span>
             <template #icon-right>
@@ -90,23 +90,6 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </template>
-          </BaseButton>
-
-          <!-- Button 2: Unduh CV -->
-          <BaseButton
-            variant="secondary"
-            size="lg"
-            as="a"
-            :href="profile?.cv_url || '#hero'"
-            :download="profile?.cv_url ? 'CV-Muhamad-Ibnhu.pdf' : null"
-            class="w-full sm:w-auto"
-          >
-            <template #icon-left>
-              <svg class="w-4 h-4 text-mint-100/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-            </template>
-            <span>Unduh CV</span>
           </BaseButton>
         </div>
       </form>
