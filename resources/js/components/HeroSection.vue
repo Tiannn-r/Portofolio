@@ -25,7 +25,7 @@
 
     <!-- Short Bio Description (Natural Indonesian) -->
     <p class="max-w-2xl text-sm sm:text-base md:text-lg text-mint-100/80 leading-relaxed mb-9 px-4">
-      {{ profile?.short_bio || 'Membantu mengubah ide dan kebutuhan sistem menjadi aplikasi web yang siap pakai. Suka kode yang terstruktur dan tampilan yang bersih tanpa ribet.' }}
+      {{ profile?.short_bio || 'Full-Stack Developer yang berdedikasi dalam membangun aplikasi web modern, terukur, dan berkinerja tinggi, dengan antarmuka pengguna yang responsif serta arsitektur backend yang andal menggunakan Laravel dan Vue.js.' }}
     </p>
 
     <!-- Call to Action Buttons -->

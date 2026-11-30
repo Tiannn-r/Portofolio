@@ -48,6 +48,14 @@ class Profile extends Model
         return Project::count();
     }
 
+    public function getShortBioAttribute($value): string
+    {
+        if (!$value || stripos(trim((string) $value), 'Passionate Full-Stack Developer') !== false) {
+            return 'Full-Stack Developer yang berdedikasi dalam membangun aplikasi web modern, terukur, dan berkinerja tinggi, dengan antarmuka pengguna yang responsif serta arsitektur backend yang andal menggunakan Laravel dan Vue.js.';
+        }
+        return $value;
+    }
+
     public function getYearsExperienceAttribute($value)
     {
         $links = $this->social_links;

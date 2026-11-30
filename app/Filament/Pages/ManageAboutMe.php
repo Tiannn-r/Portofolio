@@ -45,7 +45,7 @@ class ManageAboutMe extends Page implements HasForms
             [
                 'name' => 'Muhamad Ibnhu',
                 'roles' => ['Full-Stack Developer', 'Backend Specialist', 'UI/UX Enthusiast'],
-                'short_bio' => 'Passionate Full-Stack Developer crafting scalable web applications.',
+                'short_bio' => 'Full-Stack Developer yang berdedikasi dalam membangun aplikasi web modern, terukur, dan berkinerja tinggi, dengan antarmuka pengguna yang responsif serta arsitektur backend yang andal menggunakan Laravel dan Vue.js.',
                 'about_me' => 'Halo! Saya adalah seorang Full-Stack Developer yang berdedikasi membangun produk modern.',
                 'is_available' => true,
                 'email' => 'ibnhu.work@gmail.com',
