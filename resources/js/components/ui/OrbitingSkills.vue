@@ -27,7 +27,7 @@
 
       <!-- Center Core: Natural Clean Photo Frame (NO ping/radar AI slop) -->
       <div
-        class="relative z-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-warm-400/90 shadow-[0_0_20px_rgba(212,165,116,0.2)] overflow-hidden bg-forest-950 p-1"
+        class="relative z-20 w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-warm-400/90 shadow-[0_0_18px_rgba(212,165,116,0.2)] overflow-hidden bg-forest-950 p-1"
         :title="profile?.name || 'Muhamad Ibnhu'"
       >
         <img
@@ -37,7 +37,7 @@
           class="w-full h-full object-cover rounded-full"
           @error="logoFailed = true"
         />
-        <div v-else class="w-full h-full flex items-center justify-center font-bold text-warm-400 font-mono text-base">
+        <div v-else class="w-full h-full flex items-center justify-center font-bold text-warm-400 font-mono text-sm">
           <span>MI</span>
         </div>
       </div>
@@ -55,7 +55,7 @@
         @mouseenter="hoveredSkill = skill"
         @mouseleave="hoveredSkill = null"
       >
-        <div class="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center cursor-pointer transition-transform duration-300 group-hover/item:scale-125">
+        <div class="relative w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center cursor-pointer transition-transform duration-300 group-hover/item:scale-125">
           <!-- SVG Icon -->
           <div
             v-if="skill.icon && skill.icon.trim().startsWith('<svg')"
@@ -76,7 +76,7 @@
           <transition name="fade-tip">
             <div
               v-if="hoveredSkill === skill"
-              class="absolute bottom-[calc(100%+8px)] left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-forest-950 border border-forest-700 text-xs font-semibold text-mint-100 whitespace-nowrap shadow-xl pointer-events-none z-50 flex items-center"
+              class="absolute bottom-[calc(100%+6px)] left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-forest-950 border border-forest-700 text-xs font-semibold text-mint-100 whitespace-nowrap shadow-xl pointer-events-none z-50 flex items-center"
             >
               {{ skill.name }}
             </div>
@@ -97,7 +97,7 @@
         @mouseenter="hoveredSkill = skill"
         @mouseleave="hoveredSkill = null"
       >
-        <div class="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center cursor-pointer transition-transform duration-300 group-hover/item:scale-125">
+        <div class="relative w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center cursor-pointer transition-transform duration-300 group-hover/item:scale-125">
           <!-- SVG Icon -->
           <div
             v-if="skill.icon && skill.icon.trim().startsWith('<svg')"
@@ -118,7 +118,7 @@
           <transition name="fade-tip">
             <div
               v-if="hoveredSkill === skill"
-              class="absolute bottom-[calc(100%+8px)] left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-forest-950 border border-forest-700 text-xs font-semibold text-mint-100 whitespace-nowrap shadow-xl pointer-events-none z-50 flex items-center"
+              class="absolute bottom-[calc(100%+6px)] left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-forest-950 border border-forest-700 text-xs font-semibold text-mint-100 whitespace-nowrap shadow-xl pointer-events-none z-50 flex items-center"
             >
               {{ skill.name }}
             </div>
@@ -269,10 +269,10 @@ const outerSkills = computed(() => {
   position: absolute;
   top: 50%;
   left: 50%;
-  margin-top: -18px;
-  margin-left: -18px;
-  width: 36px;
-  height: 36px;
+  margin-top: -15px;
+  margin-left: -15px;
+  width: 30px;
+  height: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
