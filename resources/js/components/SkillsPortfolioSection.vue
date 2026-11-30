@@ -7,18 +7,14 @@
       title="Portofolio & Proyek Pilihan"
       description="Kumpulan aplikasi web, mobile (Android), desktop, dan sistem perangkat lunak yang pernah saya bangun."
     >
-      <!-- Category Filter Tabs with Micro-interactions -->
-      <div class="flex flex-wrap items-center justify-center gap-2 mb-10">
-        <button
-          v-for="cat in categories"
-          :key="cat"
-          @click="selectedCategory = cat"
-          type="button"
-          class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-150"
-          :class="selectedCategory === cat ? 'bg-warm-400 text-forest-950 font-bold border border-warm-400 shadow-md' : 'bg-forest-900/80 text-sage-400/80 border border-forest-700 hover:text-mint-100 hover:bg-forest-800'"
-        >
-          {{ cat }}
-        </button>
+      <!-- Category Filter Tabs (Sliding Glass Glider Radio Group) -->
+      <div class="flex items-center justify-center mb-10 px-4">
+        <GlassRadioGroup
+          v-model="selectedCategory"
+          :options="categories"
+          name="portfolio-category-filter"
+          variant="warm"
+        />
       </div>
 
       <!-- 3x2 Grid Display (6 Projects) -->
@@ -204,6 +200,7 @@ import SectionContainer from './ui/SectionContainer.vue';
 import GlassCard from './ui/GlassCard.vue';
 import BaseButton from './ui/BaseButton.vue';
 import AdminModal from './ui/AdminModal.vue';
+import GlassRadioGroup from './ui/GlassRadioGroup.vue';
 
 const props = defineProps({
   projects: {
