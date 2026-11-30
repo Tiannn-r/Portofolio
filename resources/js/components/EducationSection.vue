@@ -32,12 +32,13 @@
             <div
               v-for="(item, idx) in educationList"
               :key="item.id || idx"
-              v-reveal="{ type: 'fade-right', delay: 100 + (idx * 80), duration: 600, distance: '20px' }"
+              v-reveal="{ type: 'fade-right', delay: 100 + (idx * 130), duration: 850, distance: '20px' }"
               class="group relative overflow-hidden rounded-xl p-[1.5px] bg-forest-800/60 hover:shadow-xl transition-all duration-300"
             >
-              <!-- Rotating Shimmer Border Beam (Muter secara aktif di border) -->
+              <!-- Smooth Hover.dev Gradient Border Glow (Video 1 style) -->
               <div
-                class="card-shimmer-beam z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                class="absolute inset-0 z-0 bg-gradient-to-br from-warm-400/60 via-warm-400/0 to-sage-400/60 opacity-0 transition-opacity duration-700 group-hover:opacity-100 pointer-events-none"
+                style="transform: scale(1.6);"
               ></div>
 
               <!-- Inner Card -->
@@ -71,7 +72,7 @@
         </div>
 
         <!-- Right Column: Certifications (Clickable Cards with Pop-up Modal) -->
-        <div class="flex flex-col" v-reveal="{ type: 'fade-left', delay: 100, duration: 700, distance: '24px' }">
+        <div class="flex flex-col" v-reveal="{ type: 'fade-left', delay: 100, duration: 900, distance: '24px' }">
           <!-- Column Header -->
           <div class="flex items-center justify-between mb-6 pb-3 border-b border-forest-700/60">
             <div class="flex items-center gap-3">
@@ -100,12 +101,13 @@
               @click="openCertificateModal(item)"
               role="button"
               tabindex="0"
-              v-reveal="{ type: 'fade-left', delay: 120 + (idx * 85), duration: 600, distance: '20px' }"
+              v-reveal="{ type: 'fade-left', delay: 120 + (idx * 130), duration: 850, distance: '20px' }"
               class="group relative overflow-hidden rounded-xl p-[1.5px] bg-forest-800/60 hover:shadow-xl transition-all duration-300 cursor-pointer"
             >
-              <!-- Rotating Shimmer Border Beam (Muter secara aktif di border) -->
+              <!-- Smooth Hover.dev Gradient Border Glow (Video 1 style) -->
               <div
-                class="card-shimmer-beam z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                class="absolute inset-0 z-0 bg-gradient-to-br from-warm-400/60 via-warm-400/0 to-sage-400/60 opacity-0 transition-opacity duration-700 group-hover:opacity-100 pointer-events-none"
+                style="transform: scale(1.6);"
               ></div>
 
               <!-- Inner Card -->

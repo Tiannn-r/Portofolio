@@ -210,29 +210,29 @@
 .reveal-item {
   opacity: 0;
   will-change: opacity, transform;
-  transition: opacity var(--reveal-duration, 650ms) cubic-bezier(0.16, 1, 0.3, 1),
-              transform var(--reveal-duration, 650ms) cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity var(--reveal-duration, 900ms) cubic-bezier(0.16, 1, 0.3, 1),
+              transform var(--reveal-duration, 900ms) cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 .reveal-fade-up {
-  transform: translateY(var(--reveal-distance, 20px));
+  transform: translateY(var(--reveal-distance, 24px));
 }
 
 .reveal-fade-down {
-  transform: translateY(calc(-1 * var(--reveal-distance, 20px)));
+  transform: translateY(calc(-1 * var(--reveal-distance, 24px)));
 }
 
 .reveal-fade-left {
-  transform: translateX(var(--reveal-distance, 24px));
+  transform: translateX(var(--reveal-distance, 28px));
 }
 
 .reveal-fade-right {
-  transform: translateX(calc(-1 * var(--reveal-distance, 24px)));
+  transform: translateX(calc(-1 * var(--reveal-distance, 28px)));
 }
 
 .reveal-scale-up {
-  transform: scale(0.93) translateY(var(--reveal-distance, 14px));
+  transform: scale(0.93) translateY(var(--reveal-distance, 16px));
 }
 
 .reveal-fade {
@@ -241,7 +241,13 @@
 
 .reveal-item.is-revealed {
   opacity: 1;
-  transform: translate(0, 0) scale(1);
+  transform: none;
+}
+
+/* Hover responsiveness: instant feedback on interaction */
+.reveal-item:hover,
+.group:hover .reveal-item {
+  transition-delay: 0s !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -170,64 +170,33 @@
         </GlassCard>
       </div>
 
-      <!-- Right Column: Technical Skills Grid -->
-      <div class="lg:col-span-5 flex flex-col" v-reveal="{ type: 'fade-left', delay: 120, duration: 700, distance: '24px' }">
+      <!-- Right Column: Orbiting Technical Skills (Video 2 Orbiting Circles style) -->
+      <div class="lg:col-span-5 flex flex-col" v-reveal="{ type: 'fade-left', delay: 120, duration: 900, distance: '24px' }">
         <GlassCard
           variant="secondary"
-          class="h-full flex flex-col justify-between p-6 sm:p-7"
+          class="h-full flex flex-col justify-between p-6 sm:p-7 relative overflow-hidden group"
         >
-          <div>
-            <div class="mb-4">
+          <!-- Smooth Hover.dev Gradient Border Glow (Video 1 style) -->
+          <div
+            class="absolute inset-0 z-0 bg-gradient-to-br from-warm-400/50 via-warm-400/0 to-sage-400/50 opacity-0 transition-opacity duration-700 group-hover:opacity-100 pointer-events-none"
+            style="transform: scale(1.6);"
+          ></div>
+
+          <div class="relative z-10 flex flex-col h-full justify-between">
+            <div class="flex items-center justify-between mb-3">
               <h3 class="text-lg sm:text-xl font-bold text-mint-100 tracking-tight">
                 Keahlian Teknis
               </h3>
+              <span class="text-[11px] font-mono text-sage-400/80 bg-forest-950/80 px-2.5 py-0.5 rounded-full border border-forest-700">
+                {{ technicalSkills.length }} Teknologi
+              </span>
             </div>
 
-            <!-- Square Small Cards Grid with Rotating Shimmer Border Beam -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-3 gap-2.5">
-              <div
-                v-for="(skill, idx) in technicalSkills"
-                v-reveal="{ type: 'scale-up', delay: 180 + (idx * 35), duration: 450, distance: '10px' }"
-                :key="skill.id || skill.name"
-                class="group relative overflow-hidden rounded-xl p-[1.5px] bg-forest-800/60 hover:shadow-lg transition-all duration-300"
-              >
-                <!-- Rotating Shimmer Border Beam (Muter secara aktif di border) -->
-                <div
-                  class="card-shimmer-beam z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                ></div>
-
-                <!-- Inner Skill Card Container -->
-                <div class="relative z-10 w-full h-full bg-forest-900/95 rounded-[10.5px] p-2.5 flex flex-col items-center justify-center gap-2 transition-colors duration-200 group-hover:bg-forest-800/90 cursor-default">
-                  <!-- Logo / Icon -->
-                  <div class="w-9 h-9 rounded-lg bg-forest-950/90 p-1.5 flex items-center justify-center border border-forest-700/60">
-                    <!-- Inline SVG support -->
-                    <div
-                      v-if="skill.icon && skill.icon.trim().startsWith('<svg')"
-                      class="w-full h-full flex items-center justify-center [&>svg]:w-full [&>svg]:h-full [&>svg]:object-contain"
-                      v-html="skill.icon"
-                    ></div>
-                    <!-- Image URL / Uploaded File -->
-                    <img
-                      v-else-if="(skill.icon_url || skill.icon) && !brokenSkillIcons[skill.id || skill.name]"
-                      :src="skill.icon_url || skill.icon"
-                      :alt="skill.name"
-                      class="w-full h-full object-contain"
-                      loading="lazy"
-                      @error="brokenSkillIcons[skill.id || skill.name] = true"
-                    />
-                    <!-- Fallback Tech Icon -->
-                    <svg v-else class="w-4 h-4 text-sage-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                    </svg>
-                  </div>
-
-                  <!-- Skill Name -->
-                  <span class="text-[11px] font-medium text-mint-100 text-center line-clamp-1">
-                    {{ skill.name }}
-                  </span>
-                </div>
-              </div>
-            </div>
+            <!-- Orbiting Skills Component (Center User Logo & Rotating Skills) -->
+            <OrbitingSkills
+              :skills="technicalSkills"
+              :profile="profile"
+            />
           </div>
         </GlassCard>
       </div>

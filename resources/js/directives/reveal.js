@@ -1,30 +1,23 @@
 /**
  * Global Scroll Reveal Directive (v-reveal)
  *
- * Ultra-smooth, GPU-accelerated scroll reveal using native IntersectionObserver.
- * Features:
- * - Directional reveals (fade-up, fade-down, fade-left, fade-right, scale-up, fade)
- * - Configurable delay, duration, and translation distance
- * - Automatic cleanup after animation ends (prevents conflicts with hover transforms)
- * - Respects prefers-reduced-motion media query
- * - Threshold and rootMargin optimized for seamless viewport entrance
+ * Supports two-way scrolling (re-animates when scrolling up or down).
+ * Relaxed, graceful duration (900ms default) with smooth cubic-bezier easing.
  */
 
 const observers = new WeakMap();
 
 export const vReveal = {
   mounted(el, binding) {
-    // 1. Accessibility: Check prefers-reduced-motion
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       el.classList.add('is-revealed');
       return;
     }
 
-    // 2. Parse options
     let type = 'fade-up';
     let delay = 0;
-    let duration = 650;
-    let distance = '20px';
+    let duration = 900; // Relaxed, slow, serene default
+    let distance = '24px';
 
     if (binding.arg) {
       type = binding.arg;
@@ -37,7 +30,7 @@ export const vReveal = {
     } else if (typeof binding.value === 'object' && binding.value !== null) {
       if (binding.value.type) type = binding.value.type;
       if (binding.value.delay !== undefined) delay = Number(binding.value.delay) || 0;
-      if (binding.value.duration !== undefined) duration = Number(binding.value.duration) || 650;
+      if (binding.value.duration !== undefined) duration = Number(binding.value.duration) || 900;
       if (binding.value.distance) distance = binding.value.distance;
     }
 
@@ -49,32 +42,25 @@ export const vReveal = {
       el.style.setProperty('--reveal-distance', distance);
     }
 
-    // 3. Create IntersectionObserver
+    // Two-way scroll observer: activates both on scroll down and scroll up
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            // Add revealed class to start CSS transition
+            // Apply configured stagger delay on entry
+            el.style.setProperty('--reveal-delay', `${delay}ms`);
             el.classList.add('is-revealed');
-            observer.unobserve(el);
-            observers.delete(el);
-
-            // Clean up reveal classes and inline properties once the animation completes
-            // This ensures hover effects (e.g. scale, translate) work without any interference
-            const cleanupTime = duration + delay + 120;
-            setTimeout(() => {
-              el.classList.remove('reveal-item', typeClass, 'is-revealed');
-              el.style.removeProperty('--reveal-delay');
-              el.style.removeProperty('--reveal-duration');
-              el.style.removeProperty('--reveal-distance');
-            }, cleanupTime);
+          } else {
+            // Reset state when element leaves viewport so it re-animates smoothly on re-entry
+            el.style.setProperty('--reveal-delay', '0ms');
+            el.classList.remove('is-revealed');
           }
         });
       },
       {
         root: null,
         rootMargin: '0px 0px -40px 0px',
-        threshold: 0.08,
+        threshold: 0.05,
       }
     );
 

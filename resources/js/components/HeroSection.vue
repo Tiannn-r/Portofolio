@@ -1,7 +1,7 @@
 <template>
   <section id="hero" class="relative min-h-[85vh] flex flex-col items-center justify-center text-center px-4 pt-20 pb-16 z-10">
     <!-- Center Profile Image -->
-    <div class="relative mb-6 group" v-reveal="{ type: 'scale-up', delay: 40, duration: 600 }">
+    <div class="relative mb-6 group" v-reveal="{ type: 'scale-up', delay: 100, duration: 900 }">
       <div class="relative w-36 h-36 md:w-40 md:h-40 rounded-full p-1 bg-forest-900 border border-forest-700 hover:border-warm-400/80 transition-colors duration-300 overflow-hidden shadow-lg">
         <img
           :src="profile?.hero_image_url || profile?.hero_image || profile?.avatar_url || '/storage/profile/vBfVcc3JaeCdZUCrq0THNsz7xsvdZuvxhR1Sh5bO.jpg'"
@@ -12,24 +12,24 @@
     </div>
 
     <!-- Greeting & Name (Clean Typography without Artificial Colored Word) -->
-    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-mint-100 mb-3" v-reveal="{ type: 'fade-up', delay: 140, duration: 600 }">
+    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-mint-100 mb-3" v-reveal="{ type: 'fade-up', delay: 250, duration: 900 }">
       Halo, saya <span class="text-mint-100">{{ profile?.name || 'Muhamad Ibnhu' }}</span>
     </h1>
 
     <!-- Confident Tagline Role (No Typing Effect) -->
-    <div class="mb-5" v-reveal="{ type: 'fade-up', delay: 220, duration: 600 }">
+    <div class="mb-5" v-reveal="{ type: 'fade-up', delay: 400, duration: 900 }">
       <p class="text-lg sm:text-xl md:text-2xl font-medium text-sage-400">
         {{ roleTitle }}
       </p>
     </div>
 
     <!-- Short Bio Description (Natural Indonesian) -->
-    <p class="max-w-2xl text-sm sm:text-base md:text-lg text-mint-100/80 leading-relaxed mb-9 px-4" v-reveal="{ type: 'fade-up', delay: 300, duration: 600 }">
+    <p class="max-w-2xl text-sm sm:text-base md:text-lg text-mint-100/80 leading-relaxed mb-9 px-4" v-reveal="{ type: 'fade-up', delay: 550, duration: 900 }">
       {{ profile?.short_bio || 'Full-Stack Developer yang berdedikasi dalam membangun aplikasi web modern, terukur, dan berkinerja tinggi, dengan antarmuka pengguna yang responsif serta arsitektur backend yang andal menggunakan Laravel dan Vue.js.' }}
     </p>
 
     <!-- Call to Action Buttons -->
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto px-4" v-reveal="{ type: 'fade-up', delay: 380, duration: 600 }">
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto px-4" v-reveal="{ type: 'fade-up', delay: 700, duration: 900 }">
       <!-- "Lihat Portofolio" Button -->
       <BaseButton
         variant="primary"
@@ -62,7 +62,7 @@
     </div>
 
     <!-- Clean Verified Metrics Row (Years Experience & Auto-counted Projects) -->
-    <div class="mt-10 sm:mt-12 grid grid-cols-2 gap-3 sm:gap-6 w-full max-w-xs sm:max-w-sm px-4" v-reveal="{ type: 'fade-up', delay: 460, duration: 600 }">
+    <div class="mt-10 sm:mt-12 grid grid-cols-2 gap-3 sm:gap-6 w-full max-w-xs sm:max-w-sm px-4" v-reveal="{ type: 'fade-up', delay: 850, duration: 900 }">
       <div
         class="py-3 px-4 rounded-xl bg-forest-900/80 border border-forest-700/80 text-center transition-all duration-200 hover:border-warm-400/60 shadow-sm"
       >

@@ -17,22 +17,24 @@
         />
       </div>
 
-      <!-- 3x2 Grid Display (6 Projects) with Hover.dev Shimmer Border Card -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- 3x2 Grid Display (6 Projects) with Smooth Hover.dev Glow & Relaxed Stagger Transition (Video 1 & 3) -->
+      <transition name="portfolio-fade" mode="out-in">
         <div
-          v-for="(project, idx) in filteredProjects"
-          :key="project.id || project.slug || project.title"
-          v-reveal="{
-            type: 'fade-up',
-            delay: 60 + ((idx % 3) * 90) + (Math.floor(idx / 3) * 120),
-            duration: 600,
-            distance: '24px'
-          }"
-          class="group relative w-full overflow-hidden rounded-2xl bg-forest-800/80 p-[1.5px] transition-all duration-500 hover:scale-[1.01] hover:bg-forest-800/40 hover:shadow-2xl flex flex-col"
+          :key="selectedCategory"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          <!-- Rotating Shimmer Border Beam (Muter secara aktif di border dan terang saat di-hover) -->
           <div
-            class="card-shimmer-beam z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            v-for="(project, idx) in filteredProjects"
+            :key="project.id || project.slug || project.title"
+            class="group relative w-full overflow-hidden rounded-2xl bg-forest-800/80 p-[1.5px] transition-all duration-700 hover:scale-[1.01] hover:bg-forest-800/40 hover:shadow-2xl flex flex-col card-stagger-enter"
+            :style="{
+              '--stagger-delay': `${idx * 120}ms`
+            }"
+          >
+          <!-- Smooth Hover.dev Gradient Border Glow (Video 1 style) -->
+          <div
+            class="absolute inset-0 z-0 bg-gradient-to-br from-warm-400/60 via-warm-400/0 to-sage-400/60 opacity-0 transition-opacity duration-700 group-hover:opacity-100 pointer-events-none"
+            style="transform: scale(1.6);"
           ></div>
 
           <!-- Inner Card Container -->
@@ -118,6 +120,7 @@
           </div>
         </div>
       </div>
+      </transition>
     </SectionContainer>
 
     <!-- Detail Modal using AdminModal -->
@@ -286,3 +289,37 @@ const getDemoButtonTitle = (project) => {
   return 'Live Demo';
 };
 </script>
+
+
+<style scoped>
+/* Smooth Portfolio Category Filter Transition (Video 3 - Relaxed & Slow) */
+@keyframes card-fade-up-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-stagger-enter {
+  animation: card-fade-up-enter 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--stagger-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.portfolio-fade-enter-active {
+  transition: opacity 0.4s ease;
+}
+
+.portfolio-fade-leave-active {
+  transition: opacity 0.25s ease;
+}
+
+.portfolio-fade-enter-from,
+.portfolio-fade-leave-to {
+  opacity: 0;
+}
+</style>

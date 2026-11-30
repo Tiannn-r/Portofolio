@@ -11,7 +11,7 @@
     <div class="w-full">
       <GlassCard
         variant="primary"
-        v-reveal="{ type: 'fade-up', delay: 40, duration: 700 }"
+        v-reveal="{ type: 'fade-up', delay: 40, duration: 900 }"
         class="w-full relative overflow-hidden p-6 sm:p-8 lg:p-10 border border-forest-700 shadow-xl"
       >
         <!-- Top Header Bar with Slide Counter & Arrows -->
