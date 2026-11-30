@@ -94,13 +94,48 @@
 }
 
 /* Variant Sweep Overlays (Theme Aligned) */
-/* Primary (Warm Amber: deepens to rich golden bronze) */
-.btn-sweep-primary::before {
-  background: linear-gradient(135deg, #C29362 0%, #A87442 100%);
+/* Primary (Cream / Warm Amber Button) - Hover.dev Rounded Slide Button Transition
+   Source: https://www.hover.dev/components/buttons#rounded-slide-button
+   Circular bubble (scale 2.5, rounded 100%) sliding in from bottom-right (150%, 150%) to (0%, 0%)
+*/
+.btn-sweep-primary {
+  background-color: #D4A574 !important;
+  border-color: #D4A574 !important;
+  color: #071615 !important;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
+
+.btn-sweep-primary::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  background-color: #0C201E !important; /* Dark Obsidian Forest */
+  border-radius: 100% !important;
+  transform: translate(150%, 150%) scale(2.5) !important;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  pointer-events: none !important;
+}
+
+.btn-sweep-primary:hover:not(:disabled):not([disabled])::before {
+  transform: translate(0%, 0%) scale(2.5) !important;
+}
+
 .btn-sweep-primary:hover:not(:disabled):not([disabled]) span,
-.btn-sweep-primary:hover:not(:disabled):not([disabled]) svg {
-  color: #071615;
+.btn-sweep-primary:hover:not(:disabled):not([disabled]) svg,
+.btn-sweep-primary:hover:not(:disabled):not([disabled]) path {
+  color: #DAF1DE !important; /* Crisp Mint on Dark Forest */
+  stroke: #DAF1DE !important;
+}
+
+.btn-sweep-primary:hover:not(:disabled):not([disabled]) {
+  transform: scale(1.04) !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35) !important;
+}
+
+.btn-sweep-primary:active:not(:disabled):not([disabled]) {
+  transform: scale(0.96) !important;
 }
 
 /* Secondary (Dark Forest Glass: sweeps with deep emerald surface) */
