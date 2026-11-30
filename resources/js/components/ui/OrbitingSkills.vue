@@ -4,6 +4,27 @@
     <div
       class="orbit-stage relative w-[290px] h-[290px] sm:w-[340px] sm:h-[340px] flex items-center justify-center overflow-visible"
     >
+      <!-- Background Ambient Glow -->
+      <div class="absolute inset-0 rounded-full bg-forest-900/40 blur-2xl pointer-events-none"></div>
+
+      <!-- Outer Orbit Track (Dashed Ring Line) -->
+      <div
+        class="absolute rounded-full border border-dashed border-forest-700/60 pointer-events-none transition-colors duration-500"
+        :style="{
+          width: `${outerRadius * 2}px`,
+          height: `${outerRadius * 2}px`,
+        }"
+      ></div>
+
+      <!-- Inner Orbit Track (Dashed Ring Line) -->
+      <div
+        class="absolute rounded-full border border-dashed border-forest-700/80 pointer-events-none transition-colors duration-500"
+        :style="{
+          width: `${innerRadius * 2}px`,
+          height: `${innerRadius * 2}px`,
+        }"
+      ></div>
+
       <!-- Center Core: Natural Clean Photo Frame (NO ping/radar AI slop) -->
       <div
         class="relative z-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-warm-400/90 shadow-[0_0_20px_rgba(212,165,116,0.2)] overflow-hidden bg-forest-950 p-1"
