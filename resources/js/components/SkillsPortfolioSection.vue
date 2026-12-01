@@ -17,14 +17,14 @@
         />
       </div>
 
-      <!-- 3x2 Grid Display (6 Projects) with Smooth Hover.dev Glow & Relaxed Stagger Transition (Video 1 & 3) -->
+      <!-- 3x2 Grid Display (6 Projects per page) with Smooth Hover.dev Glow & Relaxed Stagger Transition -->
       <transition name="portfolio-fade" mode="out-in">
         <div
-          :key="selectedCategory"
+          :key="`${selectedCategory}-${currentPage}`"
           class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           <div
-            v-for="(project, idx) in filteredProjects"
+            v-for="(project, idx) in paginatedProjects"
             :key="project.id || project.slug || project.title"
             class="group relative w-full overflow-hidden rounded-2xl bg-forest-800/80 p-[1.5px] transition-all duration-700 hover:scale-[1.01] hover:bg-forest-800/40 hover:shadow-2xl flex flex-col card-stagger-enter"
             :style="{
@@ -117,9 +117,69 @@
             </div>
           </div>
           </div>
+          </div>
         </div>
-      </div>
       </transition>
+
+      <!-- Bounded Pagination (e.g. < Sebelumnya  1  2  3  ...  5  Selanjutnya >) -->
+      <nav
+        v-if="totalPages > 1"
+        aria-label="Navigasi halaman portofolio"
+        class="mt-10 flex items-center justify-center gap-1.5 sm:gap-2 select-none"
+      >
+        <!-- Previous Button -->
+        <button
+          type="button"
+          :disabled="currentPage === 1"
+          @click="goToPage(currentPage - 1)"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200"
+          :class="currentPage === 1 ? 'text-sage-400/35 cursor-not-allowed' : 'text-mint-100/80 hover:text-warm-400 cursor-pointer'"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span class="hidden sm:inline">Sebelumnya</span>
+        </button>
+
+        <!-- Page Numbers & Ellipsis -->
+        <div class="flex items-center gap-1 sm:gap-1.5">
+          <template v-for="(item, index) in visiblePages" :key="`page-${index}-${item}`">
+            <span
+              v-if="item === '...'"
+              class="w-7 sm:w-8 h-9 flex items-center justify-center text-sm text-sage-400/60 tracking-widest"
+              aria-hidden="true"
+            >
+              ...
+            </span>
+            <button
+              v-else
+              type="button"
+              @click="goToPage(item)"
+              :aria-current="item === currentPage ? 'page' : undefined"
+              class="w-9 h-9 rounded-full flex items-center justify-center text-xs sm:text-sm transition-all duration-300 cursor-pointer"
+              :class="item === currentPage
+                ? 'bg-warm-400 text-forest-950 font-bold shadow-[0_0_16px_rgba(212,165,116,0.3)]'
+                : 'text-mint-100/80 font-medium hover:bg-forest-800/80 hover:text-warm-400'"
+            >
+              {{ item }}
+            </button>
+          </template>
+        </div>
+
+        <!-- Next Button -->
+        <button
+          type="button"
+          :disabled="currentPage === totalPages"
+          @click="goToPage(currentPage + 1)"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200"
+          :class="currentPage === totalPages ? 'text-sage-400/35 cursor-not-allowed' : 'text-mint-100/80 hover:text-warm-400 cursor-pointer'"
+        >
+          <span class="hidden sm:inline">Selanjutnya</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </nav>
     </SectionContainer>
 
     <!-- Detail Modal using AdminModal -->
@@ -210,7 +270,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, watch } from 'vue';
 import SectionContainer from './ui/SectionContainer.vue';
 import GlassCard from './ui/GlassCard.vue';
 import BaseButton from './ui/BaseButton.vue';
@@ -225,6 +285,8 @@ const props = defineProps({
 });
 
 const selectedCategory = ref('Semua');
+const currentPage = ref(1);
+const perPage = 6;
 const activeModalProject = ref(null);
 
 const defaultProjects = [
@@ -255,12 +317,64 @@ const categories = computed(() => {
   return Array.from(cats);
 });
 
-const filteredProjects = computed(() => {
+const categoryFilteredProjects = computed(() => {
   if (selectedCategory.value === 'Semua') {
-    return allProjects.value.slice(0, 6);
+    return allProjects.value;
   }
-  return allProjects.value.filter(p => p.category === selectedCategory.value).slice(0, 6);
+  return allProjects.value.filter(p => p.category === selectedCategory.value);
 });
+
+const totalPages = computed(() => {
+  return Math.max(1, Math.ceil(categoryFilteredProjects.value.length / perPage));
+});
+
+const paginatedProjects = computed(() => {
+  const start = (currentPage.value - 1) * perPage;
+  return categoryFilteredProjects.value.slice(start, start + perPage);
+});
+
+const visiblePages = computed(() => {
+  const total = totalPages.value;
+  const current = currentPage.value;
+
+  if (total <= 4) {
+    return Array.from({ length: total }, (_, i) => i + 1);
+  }
+
+  if (current <= 2) {
+    return [1, 2, 3, '...', total];
+  }
+
+  if (current >= total - 1) {
+    return [1, '...', total - 2, total - 1, total];
+  }
+
+  return [current - 1, current, current + 1, '...', total];
+});
+
+watch(selectedCategory, () => {
+  currentPage.value = 1;
+});
+
+watch(totalPages, (newTotal) => {
+  if (currentPage.value > newTotal) {
+    currentPage.value = newTotal;
+  }
+});
+
+const goToPage = (page) => {
+  if (typeof page !== 'number' || page < 1 || page > totalPages.value || page === currentPage.value) {
+    return;
+  }
+  currentPage.value = page;
+  const section = document.getElementById('portfolio-grid');
+  if (section) {
+    const rect = section.getBoundingClientRect();
+    if (rect.top < 0) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+};
 
 const openModal = (project) => {
   activeModalProject.value = project;
