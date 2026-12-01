@@ -3,6 +3,7 @@
     <!-- Orbit Canvas Stage -->
     <div
       class="orbit-stage relative w-[290px] h-[290px] sm:w-[340px] sm:h-[340px] flex items-center justify-center overflow-visible"
+      :class="{ 'is-paused': !!hoveredSkill }"
     >
       <!-- Background Ambient Glow -->
       <div class="absolute inset-0 rounded-full bg-forest-900/40 blur-2xl pointer-events-none"></div>
@@ -46,16 +47,18 @@
       <div
         v-for="(skill, idx) in innerSkills"
         :key="skill.id || skill.name || idx"
-        class="orbit-item orbit-inner-item group/item"
+        class="orbit-item orbit-inner-item"
         :style="{
           '--angle': `${(idx * (360 / Math.max(innerSkills.length, 1)))}deg`,
           '--radius': `${innerRadius}px`,
           '--duration': '28s',
         }"
-        @mouseenter="hoveredSkill = skill"
-        @mouseleave="hoveredSkill = null"
       >
-        <div class="relative w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center cursor-pointer transition-transform duration-300 group-hover/item:scale-125">
+        <div
+          class="group/item relative w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center cursor-pointer pointer-events-auto transition-transform duration-300 hover:scale-125"
+          @mouseenter="hoveredSkill = skill"
+          @mouseleave="hoveredSkill = null"
+        >
           <!-- SVG Icon -->
           <div
             v-if="skill.icon && skill.icon.trim().startsWith('<svg')"
@@ -88,16 +91,18 @@
       <div
         v-for="(skill, idx) in outerSkills"
         :key="skill.id || skill.name || idx"
-        class="orbit-item orbit-outer-item group/item"
+        class="orbit-item orbit-outer-item"
         :style="{
           '--angle': `${(idx * (360 / Math.max(outerSkills.length, 1)))}deg`,
           '--radius': `${outerRadius}px`,
           '--duration': '38s',
         }"
-        @mouseenter="hoveredSkill = skill"
-        @mouseleave="hoveredSkill = null"
       >
-        <div class="relative w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center cursor-pointer transition-transform duration-300 group-hover/item:scale-125">
+        <div
+          class="group/item relative w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center cursor-pointer pointer-events-auto transition-transform duration-300 hover:scale-125"
+          @mouseenter="hoveredSkill = skill"
+          @mouseleave="hoveredSkill = null"
+        >
           <!-- SVG Icon -->
           <div
             v-if="skill.icon && skill.icon.trim().startsWith('<svg')"
@@ -261,7 +266,7 @@ const outerSkills = computed(() => {
 /*
  * Clean, natural circular orbit with automatic counter-rotation (stays upright)
  */
-.orbit-stage:hover .orbit-item {
+.orbit-stage.is-paused .orbit-item {
   animation-play-state: paused;
 }
 
@@ -276,7 +281,7 @@ const outerSkills = computed(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  pointer-events: auto;
+  pointer-events: none;
   will-change: transform;
   z-index: 15;
 }

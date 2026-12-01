@@ -5,7 +5,7 @@
     :href="href"
     :type="isButton ? type : null"
     :disabled="disabled || loading"
-    class="btn-sweep inline-flex items-center justify-center gap-2 font-semibold tracking-wide rounded-full select-none disabled:opacity-50 disabled:cursor-not-allowed group relative overflow-hidden"
+    class="inline-flex items-center justify-center gap-2 font-semibold tracking-wide rounded-full select-none disabled:opacity-50 disabled:cursor-not-allowed group relative overflow-hidden"
     :class="[
       variantClasses,
       sizeClasses,
@@ -83,19 +83,19 @@ const isButton = computed(() => !props.to && !props.href);
 const variantClasses = computed(() => {
   switch (props.variant) {
     case 'primary':
-      return 'btn-sweep-primary bg-[#0C201E] text-warm-400 font-semibold border border-warm-400 shadow-md';
+      return 'btn-rounded-slide bg-[#0C201E] text-warm-400 font-semibold border border-warm-400 shadow-md';
     case 'secondary':
-      return 'btn-sweep-secondary bg-forest-900/90 border border-forest-700 text-mint-100 hover:border-sage-400';
+      return 'btn-sweep btn-sweep-secondary bg-forest-900/90 border border-forest-700 text-mint-100 hover:border-sage-400';
     case 'glass':
-      return 'btn-sweep-glass bg-forest-800/80 border border-forest-700 text-sage-400 hover:border-sage-400';
+      return 'btn-sweep btn-sweep-glass bg-forest-800/80 border border-forest-700 text-sage-400 hover:border-sage-400';
     case 'gradient':
-      return 'btn-sweep-primary bg-warm-400 text-forest-950 font-semibold border border-warm-400 shadow-md';
+      return 'btn-rounded-slide bg-[#0C201E] text-warm-400 font-semibold border border-warm-400 shadow-md';
     case 'danger':
-      return 'btn-sweep-danger bg-forest-950 text-red-400 border border-red-500/40 hover:border-red-400';
+      return 'btn-sweep btn-sweep-danger bg-forest-950 text-red-400 border border-red-500/40 hover:border-red-400';
     case 'ghost':
-      return 'btn-sweep-ghost bg-transparent border border-transparent text-sage-400 hover:border-forest-700';
+      return 'btn-sweep btn-sweep-ghost bg-transparent border border-transparent text-sage-400 hover:border-forest-700';
     default:
-      return 'btn-sweep-primary bg-[#0C201E] text-warm-400 font-semibold border border-warm-400';
+      return 'btn-rounded-slide bg-[#0C201E] text-warm-400 font-semibold border border-warm-400 shadow-md';
   }
 });
 
@@ -112,8 +112,8 @@ const sizeClasses = computed(() => {
 });
 
 const interactiveClasses = computed(() => {
-  return props.disabled || props.loading
-    ? ''
-    : 'hover:-translate-y-0.5 active:scale-95';
+  if (props.disabled || props.loading) return '';
+  if (props.variant === 'primary' || props.variant === 'gradient') return '';
+  return 'hover:-translate-y-0.5 active:scale-95';
 });
 </script>

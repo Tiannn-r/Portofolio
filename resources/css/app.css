@@ -94,51 +94,68 @@
 }
 
 /* Variant Sweep Overlays (Theme Aligned) */
-/* Primary (Cream / Warm Amber Button) - Hover.dev Rounded Slide Button Transition
+/* Primary (Cream / Warm Amber Button) - Exact Hover.dev RoundedSlideButton
    Source: https://www.hover.dev/components/buttons#rounded-slide-button
-   Slides smoothly from bottom (translateY 105%) to top (translateY 0%) with rounded-full geometry
+   Rounded circle fill slides diagonally from bottom-right (150%, 150%) into view at (0%, 0%)
 */
-.btn-sweep-primary {
-  background-color: #0C201E !important;
-  border-color: #D4A574 !important;
-  color: #D4A574 !important;
-  position: relative !important;
-  overflow: hidden !important;
-  border-radius: 9999px !important;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.3s ease !important;
+.btn-rounded-slide {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  background-color: #0C201E;
+  border-color: #D4A574;
+  color: #D4A574;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.btn-sweep-primary::before {
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  border-radius: 9999px !important;
-  background-color: #D4A574 !important; /* Solid Cream / Warm Amber */
-  transform: translateY(105%) !important;
-  transform-origin: center bottom !important;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  pointer-events: none !important;
-  z-index: 1 !important;
+.btn-rounded-slide span,
+.btn-rounded-slide svg,
+.btn-rounded-slide [class*="icon"] {
+  position: relative;
+  z-index: 2;
+  transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              fill 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              stroke 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.btn-sweep-primary:hover:not(:disabled):not([disabled])::before {
-  transform: translateY(0%) !important;
+.btn-rounded-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 100%;
+  background-color: #D4A574;
+  transform-origin: center center;
+  transform: translate(150%, 150%) scale(2.5);
+  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  will-change: transform;
 }
 
-.btn-sweep-primary:hover:not(:disabled):not([disabled]) span,
-.btn-sweep-primary:hover:not(:disabled):not([disabled]) svg,
-.btn-sweep-primary:hover:not(:disabled):not([disabled]) path {
-  color: #071615 !important; /* Dark text & icon on solid Warm Amber */
-  stroke: #071615 !important;
+.btn-rounded-slide:hover:not(:disabled):not([disabled]) {
+  transform: scale(1.05);
+  color: #071615;
+  box-shadow: 0 8px 24px rgba(212, 165, 116, 0.3);
 }
 
-.btn-sweep-primary:hover:not(:disabled):not([disabled]) {
-  transform: translateY(-1px) scale(1.02) !important;
-  box-shadow: 0 8px 24px rgba(212, 165, 116, 0.35) !important;
+.btn-rounded-slide:hover:not(:disabled):not([disabled])::before {
+  transform: translate(0%, 0%) scale(2.5);
+}
+
+.btn-rounded-slide:hover:not(:disabled):not([disabled]) span,
+.btn-rounded-slide:hover:not(:disabled):not([disabled]) svg,
+.btn-rounded-slide:hover:not(:disabled):not([disabled]) path {
+  color: #071615;
+  stroke: #071615;
+}
+
+.btn-rounded-slide:active:not(:disabled):not([disabled]) {
+  transform: scale(0.95);
 }
 
 .btn-sweep-secondary::before {
@@ -196,14 +213,9 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1.5px;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
   pointer-events: none;
   overflow: hidden;
-  z-index: 20;
+  z-index: 0;
 }
 
 .card-shimmer-beam::before,
@@ -212,8 +224,8 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 350%;
-  height: 350%;
+  width: max(200%, 1000px);
+  aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
   background: conic-gradient(
     from 0deg,

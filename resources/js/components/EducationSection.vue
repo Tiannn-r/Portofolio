@@ -37,7 +37,7 @@
             >
               <!-- Rotating Conic Shimmer Beam on Hover (Hover.dev Shimmer Border Card) -->
               <div
-                class="card-shimmer-beam z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                class="card-shimmer-beam z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
               ></div>
 
               <!-- Inner Card (100% Solid Background, No Center Bleed) -->
@@ -105,7 +105,7 @@
             >
               <!-- Rotating Conic Shimmer Beam on Hover (Hover.dev Shimmer Border Card) -->
               <div
-                class="card-shimmer-beam z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                class="card-shimmer-beam z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
               ></div>
 
               <!-- Inner Card (100% Solid Background, No Center Bleed) -->

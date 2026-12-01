@@ -9,20 +9,15 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
       <!-- Left Column: About Me Card -->
       <div class="lg:col-span-7 flex flex-col" v-reveal="{ type: 'fade-right', delay: 40, duration: 700, distance: '24px' }">
-        <div class="group relative overflow-hidden rounded-2xl p-[1.5px] bg-forest-800/80 h-full flex flex-col transition-all duration-500 hover:shadow-2xl">
-          <!-- Rotating Conic Shimmer Beam on Hover (Hover.dev Shimmer Border Card) -->
-          <div class="card-shimmer-beam z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-          <!-- Inner Card Container (100% Solid Background, No Center Bleed) -->
-          <div class="relative z-10 w-full h-full flex flex-col justify-between overflow-hidden rounded-[14.5px] bg-[#0C201E] p-6 sm:p-7">
+        <div class="group/photo relative overflow-hidden rounded-2xl border border-forest-800/90 bg-[#0C201E] h-full flex flex-col justify-between p-6 sm:p-7 transition-all duration-500">
             <!-- Top Row: Photo + Narrative -->
           <div class="flex flex-col sm:flex-row gap-5 sm:gap-6 items-center sm:items-start relative z-10">
             <!-- Modern Portrait Photo Frame -->
-            <div class="relative w-36 sm:w-44 aspect-[4/5] rounded-2xl overflow-hidden shrink-0 border border-forest-700/80 group-hover:border-sage-400/70 transition-all duration-300 shadow-md bg-forest-950">
+            <div class="relative w-36 sm:w-44 aspect-[4/5] rounded-2xl overflow-hidden shrink-0 border border-forest-700/80 group-hover/photo:border-sage-400/70 transition-all duration-300 shadow-md bg-forest-950">
               <img
                 :src="profile?.about_image_url || profile?.about_image || profile?.avatar_url || '/storage/profile/vQNDsJ2Nb1YtlQ9dV3VcI7PaMFdF0BLZq3HIhLSv.jpg'"
                 :alt="profile?.name || 'Foto Tentang Saya'"
-                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                class="w-full h-full object-cover object-center group-hover/photo:scale-105 transition-transform duration-500"
               />
               <!-- Subtle gradient overlay on bottom of photo -->
               <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-forest-950/90 via-forest-950/40 to-transparent pointer-events-none"></div>
@@ -170,31 +165,24 @@
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Right Column: Orbiting Technical Skills -->
+      <!-- Right Column: Orbiting Technical Skills -->
       <div class="lg:col-span-5 flex flex-col" v-reveal="{ type: 'fade-left', delay: 120, duration: 900, distance: '24px' }">
-        <div class="group relative overflow-hidden rounded-2xl p-[1.5px] bg-forest-800/80 h-full flex flex-col transition-all duration-500 hover:shadow-2xl">
-          <!-- Rotating Conic Shimmer Beam on Hover (Hover.dev Shimmer Border Card) -->
-          <div class="card-shimmer-beam z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-          <!-- Inner Card Container (100% Solid Background, No Center Bleed) -->
-          <div class="relative z-10 w-full h-full flex flex-col justify-between overflow-hidden rounded-[14.5px] bg-[#0C201E] p-6 sm:p-7">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-lg sm:text-xl font-bold text-mint-100 tracking-tight">
-                Keahlian Teknis
-              </h3>
-              <span class="text-[11px] font-mono text-sage-400/80 bg-forest-950/80 px-2.5 py-0.5 rounded-full border border-forest-700">
-                {{ technicalSkills.length }} Teknologi
-              </span>
-            </div>
-
-            <!-- Orbiting Skills Component (Center User Logo & Rotating Skills) -->
-            <OrbitingSkills
-              :skills="technicalSkills"
-              :profile="profile"
-            />
+        <div class="relative overflow-hidden rounded-2xl border border-forest-800/90 bg-[#0C201E] h-full flex flex-col justify-between p-6 sm:p-7">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg sm:text-xl font-bold text-mint-100 tracking-tight">
+              Keahlian Teknis
+            </h3>
+            <span class="text-[11px] font-mono text-sage-400/80 bg-forest-950/80 px-2.5 py-0.5 rounded-full border border-forest-700">
+              {{ technicalSkills.length }} Teknologi
+            </span>
           </div>
+
+          <!-- Orbiting Skills Component (Center User Logo & Rotating Skills) -->
+          <OrbitingSkills
+            :skills="technicalSkills"
+            :profile="profile"
+          />
         </div>
       </div>
     </div>
