@@ -10,7 +10,7 @@
     >
       <div
         v-if="isVisible"
-        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-hidden overscroll-contain"
         @click.self="handleBackdropClick"
       >
         <Transition
@@ -23,11 +23,11 @@
         >
           <div
             v-if="isVisible"
-            class="relative w-full bg-forest-900 border border-forest-700 rounded-2xl p-6 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto"
+            class="relative w-full bg-forest-900 border border-forest-700 rounded-2xl p-6 sm:p-7 shadow-2xl max-h-[90vh] flex flex-col overscroll-contain"
             :class="maxWidthClass"
           >
             <!-- Header Slot -->
-            <div class="flex items-center justify-between pb-3.5 mb-5 border-b border-forest-700/80">
+            <div class="shrink-0 flex items-center justify-between pb-3.5 mb-5 border-b border-forest-700/80">
               <div>
                 <slot name="header">
                   <h3 class="text-lg sm:text-xl font-bold text-mint-100" v-html="title"></h3>
@@ -48,14 +48,14 @@
             </div>
 
             <!-- Body Slot -->
-            <div class="text-mint-100/90">
+            <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 text-mint-100/90">
               <slot />
             </div>
 
             <!-- Footer Slot -->
             <div
               v-if="$slots.footer"
-              class="mt-6 pt-4 border-t border-forest-700/80 flex items-center justify-end gap-3"
+              class="shrink-0 mt-6 pt-4 border-t border-forest-700/80 flex items-center justify-end gap-3"
             >
               <slot name="footer" />
             </div>
@@ -137,11 +137,40 @@ const handleKeydown = (e) => {
   }
 };
 
+let isScrollLocked = false;
+let previousHtmlOverflow = '';
+let previousBodyOverflow = '';
+
+const lockScroll = () => {
+  if (isScrollLocked) return;
+  previousHtmlOverflow = document.documentElement.style.overflow;
+  previousBodyOverflow = document.body.style.overflow;
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+  isScrollLocked = true;
+};
+
+const unlockScroll = () => {
+  if (!isScrollLocked) return;
+  document.documentElement.style.overflow = previousHtmlOverflow;
+  document.body.style.overflow = previousBodyOverflow;
+  isScrollLocked = false;
+};
+
+watch(isVisible, (visible) => {
+  if (visible) {
+    lockScroll();
+  } else {
+    unlockScroll();
+  }
+}, { immediate: true });
+
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown);
 });
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown);
+  unlockScroll();
 });
 </script>
