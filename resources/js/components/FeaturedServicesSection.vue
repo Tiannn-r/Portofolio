@@ -148,11 +148,11 @@
           </span>
         </div>
 
-        <div class="rounded-xl overflow-hidden border border-forest-700 max-h-72 ring-1 ring-sage-400/20">
+        <div class="rounded-xl overflow-hidden border border-forest-700 h-60 sm:h-72 flex items-center justify-center bg-forest-950 ring-1 ring-sage-400/20">
           <img
             :src="selectedModalStory.thumbnail_url || selectedModalStory.thumbnail || selectedModalStory.image_url || selectedModalStory.image || 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80'"
             :alt="selectedModalStory.title"
-            class="w-full h-full object-cover"
+            class="w-full h-full object-cover object-center"
           />
         </div>
 

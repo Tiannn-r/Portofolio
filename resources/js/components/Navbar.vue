@@ -8,7 +8,7 @@
       <a
         href="#hero"
         @click.prevent="scrollTo('#hero')"
-        class="w-10 h-10 rounded-full bg-forest-900 border border-forest-700 p-1.5 flex items-center justify-center hover:border-warm-400 transition-colors duration-200 overflow-hidden group cursor-pointer"
+        class="w-10 h-10 rounded-full bg-forest-900 border border-forest-700 p-1 flex items-center justify-center hover:border-warm-400 transition-colors duration-200 overflow-hidden group cursor-pointer"
         title="Beranda"
       >
         <img :src="logoUrl" alt="Logo" class="w-full h-full object-contain" />
@@ -100,7 +100,7 @@
 
 <script setup>
 import { h, ref, computed, nextTick, onMounted } from 'vue';
-import logoUrl from '../../images/logo.png';
+import logoUrl from '../../images/logo.svg';
 
 const props = defineProps({
   activeSection: {

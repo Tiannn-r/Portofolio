@@ -194,11 +194,11 @@
           {{ activeModalProject.category }}
         </span>
 
-        <div class="rounded-xl overflow-hidden border border-forest-700 max-h-72 ring-1 ring-sage-400/20">
+        <div class="rounded-xl overflow-hidden border border-forest-700 h-60 sm:h-72 flex items-center justify-center bg-forest-950 ring-1 ring-sage-400/20">
           <img
             :src="activeModalProject.thumbnail_url || activeModalProject.thumbnail"
             :alt="activeModalProject.title"
-            class="w-full h-full object-cover"
+            class="w-full h-full object-cover object-center"
           />
         </div>
 

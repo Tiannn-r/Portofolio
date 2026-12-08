@@ -137,7 +137,7 @@
 import { h } from 'vue';
 import { useRouter } from 'vue-router';
 import axios from 'axios';
-import logoUrl from '../../../../images/logo.png';
+import logoUrl from '../../../../images/logo.svg';
 
 const props = defineProps({
   isOpen: {

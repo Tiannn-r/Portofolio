@@ -116,7 +116,7 @@ import { useRouter } from 'vue-router';
 import axios from 'axios';
 import GlassCard from '../../components/ui/GlassCard.vue';
 import BaseButton from '../../components/ui/BaseButton.vue';
-import logoUrl from '../../../images/logo.png';
+import logoUrl from '../../../images/logo.svg';
 
 const router = useRouter();
 
