@@ -26,21 +26,16 @@
         }"
       ></div>
 
-      <!-- Center Core: Natural Clean Photo Frame (NO ping/radar AI slop) -->
+      <!-- Center Core: Brand Logo Monogram (NO ping/radar AI slop) -->
       <div
-        class="relative z-20 w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-warm-400/90 shadow-[0_0_18px_rgba(212,165,116,0.2)] overflow-hidden bg-forest-950 p-1"
+        class="relative z-20 w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-warm-400/90 shadow-[0_0_18px_rgba(212,165,116,0.2)] overflow-hidden bg-forest-950 p-2 flex items-center justify-center"
         :title="profile?.name || 'Muhamad Ibnhu'"
       >
         <img
-          v-if="centerLogoUrl && !logoFailed"
-          :src="centerLogoUrl"
-          :alt="profile?.name || 'Foto'"
-          class="w-full h-full object-cover rounded-full"
-          @error="logoFailed = true"
+          :src="brandLogoUrl"
+          :alt="profile?.name || 'Logo'"
+          class="w-full h-full object-contain"
         />
-        <div v-else class="w-full h-full flex items-center justify-center font-bold text-warm-400 font-mono text-sm">
-          <span>MI</span>
-        </div>
       </div>
 
       <!-- Inner Orbit Items: Natural clean logos (NO circular bubble containers), with direct hover tooltip -->
@@ -136,6 +131,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
+import brandLogoUrl from '../../../images/logo.svg';
 
 const props = defineProps({
   skills: {
