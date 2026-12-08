@@ -224,7 +224,7 @@ const formatHandle = (url, subtext) => {
     const cleanUrl = url.replace(/https?:\/\/(www\.)?/, '').replace(/\/$/, '');
     const parts = cleanUrl.split('/');
     if (parts.length > 1 && parts[1]) {
-      return parts[1];
+      return parts[1].startsWith('@') ? parts[1] : '@' + parts[1];
     }
     return cleanUrl;
   } catch (e) {
