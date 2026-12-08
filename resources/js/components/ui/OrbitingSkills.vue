@@ -26,9 +26,9 @@
         }"
       ></div>
 
-      <!-- Center Core: Brand Logo Monogram (NO ping/radar AI slop) -->
+      <!-- Center Core: Brand Logo Monogram (Transparent & Subtle Thin Border) -->
       <div
-        class="relative z-20 w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-warm-400/90 shadow-[0_0_18px_rgba(212,165,116,0.2)] overflow-hidden bg-forest-950 p-2 flex items-center justify-center"
+        class="relative z-20 w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-warm-400/30 bg-transparent p-2 flex items-center justify-center"
         :title="profile?.name || 'Muhamad Ibnhu'"
       >
         <img
