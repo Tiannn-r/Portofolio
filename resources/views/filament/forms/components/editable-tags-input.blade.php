@@ -61,6 +61,79 @@
                         state: $wire.{{ $applyStateBindingModifiers("\$entangle('{$statePath}')") }},
                         splitKeys: @js($getSplitKeys()),
                     })"
+            x-init="
+                draggedIndex = null;
+                dragOverIndex = null;
+                editingIndex = null;
+                editingValue = '';
+                startEdit = (index, tag, el) => {
+                    if (@js($isDisabled)) return;
+                    editingIndex = index;
+                    editingValue = tag;
+                    $nextTick(() => {
+                        const badge = el.closest('.fi-badge');
+                        const inp = badge ? badge.querySelector('[data-tag-edit-input]') : null;
+                        if (inp) {
+                            inp.focus();
+                            inp.select();
+                        }
+                    });
+                };
+                saveEdit = (index) => {
+                    if (editingIndex !== index) return;
+                    const trimmed = (editingValue || '').trim();
+                    if (trimmed && Array.isArray(state)) {
+                        const duplicate = state.some((t, i) => i !== index && t === trimmed);
+                        if (!duplicate) {
+                            const next = [...state];
+                            next[index] = trimmed;
+                            state = next;
+                        }
+                    }
+                    editingIndex = null;
+                    editingValue = '';
+                };
+                cancelEdit = () => {
+                    editingIndex = null;
+                    editingValue = '';
+                };
+                dragStart = (index, e) => {
+                    if (@js(! $isReorderable) || editingIndex !== null) {
+                        e.preventDefault();
+                        return;
+                    }
+                    draggedIndex = index;
+                    if (e.dataTransfer) {
+                        e.dataTransfer.effectAllowed = 'move';
+                        e.dataTransfer.setData('text/plain', String(index));
+                    }
+                };
+                dragOver = (index, e) => {
+                    if (draggedIndex === null || draggedIndex === index) return;
+                    e.preventDefault();
+                    if (e.dataTransfer) {
+                        e.dataTransfer.dropEffect = 'move';
+                    }
+                    dragOverIndex = index;
+                };
+                dropTag = (targetIndex) => {
+                    if (draggedIndex === null || draggedIndex === targetIndex || !Array.isArray(state)) {
+                        draggedIndex = null;
+                        dragOverIndex = null;
+                        return;
+                    }
+                    const next = [...state];
+                    const [moved] = next.splice(draggedIndex, 1);
+                    next.splice(targetIndex, 0, moved);
+                    state = next;
+                    draggedIndex = null;
+                    dragOverIndex = null;
+                };
+                dragEnd = () => {
+                    draggedIndex = null;
+                    dragOverIndex = null;
+                };
+            "
             {{ $getExtraAlpineAttributeBag() }}
         >
             <x-filament::input
@@ -93,65 +166,36 @@
                     '[&_.fi-badge-delete-button]:hidden' => $isDisabled,
                 ])
             >
-                <div
-                    wire:ignore
-                    x-data="{
-                        editingIndex: null,
-                        editingValue: '',
-                        startEdit(index, tag, el) {
-                            if (@js($isDisabled)) return;
-                            this.editingIndex = index;
-                            this.editingValue = tag;
-                            this.$nextTick(() => {
-                                const badge = el.closest('.fi-badge');
-                                const input = badge ? badge.querySelector('[data-tag-edit-input]') : null;
-                                if (input) {
-                                    input.focus();
-                                    input.select();
-                                }
-                            });
-                        },
-                        saveEdit(index) {
-                            if (this.editingIndex !== index) return;
-                            const trimmed = (this.editingValue || '').trim();
-                            if (trimmed) {
-                                const duplicate = Array.isArray(this.state)
-                                    && this.state.some((t, i) => i !== index && t === trimmed);
-                                if (!duplicate) {
-                                    this.state.splice(index, 1, trimmed);
-                                }
-                            }
-                            this.editingIndex = null;
-                            this.editingValue = '';
-                        },
-                        cancelEdit() {
-                            this.editingIndex = null;
-                            this.editingValue = '';
-                        },
-                    }"
-                >
+                <div wire:ignore>
                     <template x-cloak x-if="state?.length">
-                        <div
-                            @if ($isReorderable)
-                                x-on:end.stop="reorderTags($event)"
-                                x-sortable
-                                data-sortable-animation-duration="{{ $getReorderAnimationDuration() }}"
-                            @endif
-                            class="fi-fo-tags-input-tags-ctn flex w-full flex-wrap gap-1.5 border-t border-t-gray-200 p-2 dark:border-t-white/10"
-                        >
+                        <div class="fi-fo-tags-input-tags-ctn flex w-full flex-wrap gap-1.5 border-t border-t-gray-200 p-2 dark:border-t-white/10">
                             <template
                                 x-for="(tag, index) in state"
-                                x-bind:key="`${tag}-${index}`"
+                                x-bind:key="`${index}-${tag}`"
                                 class="hidden"
                             >
                                 <x-filament::badge
                                     :color="$color"
-                                    :x-bind:x-sortable-item="$isReorderable ? 'index' : null"
-                                    :x-bind:x-sortable-handle="$isReorderable ? '' : null"
-                                    @class([
-                                        'cursor-move' => $isReorderable,
-                                    ])
+                                    x-bind:draggable="{{ $isReorderable ? 'editingIndex !== index' : 'false' }}"
+                                    x-on:dragstart="dragStart(index, $event)"
+                                    x-on:dragover.prevent="dragOver(index, $event)"
+                                    x-on:drop.prevent.stop="dropTag(index)"
+                                    x-on:dragend="dragEnd()"
+                                    x-bind:class="{
+                                        'opacity-45 scale-95': draggedIndex === index,
+                                        'ring-2 ring-amber-400 scale-105': dragOverIndex === index && draggedIndex !== index,
+                                        'cursor-grab active:cursor-grabbing': {{ $isReorderable ? 'editingIndex !== index' : 'false' }},
+                                    }"
+                                    class="transition-all duration-150"
                                 >
+                                    @if ($isReorderable)
+                                        <svg class="w-3 h-3 opacity-55 shrink-0 -ml-0.5 mr-0.5 pointer-events-none" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                            <circle cx="5" cy="3.5" r="1.25"/><circle cx="11" cy="3.5" r="1.25"/>
+                                            <circle cx="5" cy="8" r="1.25"/><circle cx="11" cy="8" r="1.25"/>
+                                            <circle cx="5" cy="12.5" r="1.25"/><circle cx="11" cy="12.5" r="1.25"/>
+                                        </svg>
+                                    @endif
+
                                     {{ $getTagPrefix() }}
 
                                     <template x-if="editingIndex === index">
@@ -159,7 +203,6 @@
                                             type="text"
                                             data-tag-edit-input
                                             x-model="editingValue"
-                                            x-on:pointerdown.stop
                                             x-on:mousedown.stop
                                             x-on:click.stop
                                             x-on:keydown.enter.prevent.stop="saveEdit(index)"
