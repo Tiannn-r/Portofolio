@@ -17,6 +17,139 @@
     $suffixLabel = $getSuffixLabel();
 @endphp
 
+@once
+    <script>
+        window.setupEditableTags = function (ctx, isDisabled, isReorderable) {
+            ctx.draggedIndex = null;
+            ctx.isDragging = false;
+            ctx.dragX = 0;
+            ctx.dragY = 0;
+            ctx.editingIndex = null;
+            ctx.editingValue = '';
+
+            ctx.startEdit = function (index, tag, el) {
+                if (isDisabled) return;
+                ctx.editingIndex = index;
+                ctx.editingValue = tag;
+                ctx.$nextTick(function () {
+                    var badge = el.closest('.fi-badge');
+                    var inp = badge ? badge.querySelector('[data-tag-edit-input]') : null;
+                    if (inp) {
+                        inp.focus();
+                        inp.select();
+                    }
+                });
+            };
+
+            ctx.saveEdit = function (index) {
+                if (ctx.editingIndex !== index) return;
+                var trimmed = (ctx.editingValue || '').trim();
+                if (trimmed && Array.isArray(ctx.state)) {
+                    var duplicate = ctx.state.some(function (t, i) {
+                        return i !== index && t === trimmed;
+                    });
+                    if (!duplicate) {
+                        var next = ctx.state.slice();
+                        next[index] = trimmed;
+                        ctx.state = next;
+                    }
+                }
+                ctx.editingIndex = null;
+                ctx.editingValue = '';
+            };
+
+            ctx.cancelEdit = function () {
+                ctx.editingIndex = null;
+                ctx.editingValue = '';
+            };
+
+            ctx.onBadgePointerDown = function (index, e) {
+                if (!isReorderable || ctx.editingIndex !== null) return;
+                if (e.button !== 0 && e.pointerType === 'mouse') return;
+                if (e.target.closest('button') || e.target.closest('input')) return;
+
+                var container = e.currentTarget.closest('.fi-fo-tags-input-tags-ctn');
+                if (!container) return;
+
+                var startX = e.clientX;
+                var startY = e.clientY;
+                var origLeft = e.currentTarget.offsetLeft;
+                var origTop = e.currentTarget.offsetTop;
+                var clickedSpan = e.target.closest('[data-tag-label]');
+                var lastSwapAt = 0;
+
+                function getDraggedEl() {
+                    return container.querySelector('[data-tag-index="' + ctx.draggedIndex + '"]');
+                }
+
+                function onMove(ev) {
+                    var dxRaw = ev.clientX - startX;
+                    var dyRaw = ev.clientY - startY;
+
+                    if (!ctx.isDragging) {
+                        if (Math.hypot(dxRaw, dyRaw) < 5) return;
+                        ctx.isDragging = true;
+                        ctx.draggedIndex = index;
+                    }
+
+                    var activeEl = getDraggedEl();
+                    if (activeEl) {
+                        ctx.dragX = dxRaw - (activeEl.offsetLeft - origLeft);
+                        ctx.dragY = dyRaw - (activeEl.offsetTop - origTop);
+                    }
+
+                    var now = Date.now();
+                    if (now - lastSwapAt < 110) return;
+
+                    var items = Array.from(container.querySelectorAll('[data-tag-index]'));
+                    for (var i = 0; i < items.length; i++) {
+                        var item = items[i];
+                        var targetIdx = Number(item.getAttribute('data-tag-index'));
+                        if (targetIdx === ctx.draggedIndex) continue;
+                        var r = item.getBoundingClientRect();
+                        if (ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom) {
+                            lastSwapAt = now;
+                            var next = ctx.state.slice();
+                            var moved = next.splice(ctx.draggedIndex, 1)[0];
+                            next.splice(targetIdx, 0, moved);
+                            ctx.state = next;
+                            ctx.draggedIndex = targetIdx;
+                            ctx.$nextTick(function () {
+                                var updatedEl = getDraggedEl();
+                                if (updatedEl) {
+                                    ctx.dragX = (ev.clientX - startX) - (updatedEl.offsetLeft - origLeft);
+                                    ctx.dragY = (ev.clientY - startY) - (updatedEl.offsetTop - origTop);
+                                }
+                            });
+                            break;
+                        }
+                    }
+                }
+
+                function onUp() {
+                    window.removeEventListener('pointermove', onMove);
+                    window.removeEventListener('pointerup', onUp);
+                    window.removeEventListener('pointercancel', onUp);
+
+                    var wasDragging = ctx.isDragging;
+                    ctx.isDragging = false;
+                    ctx.draggedIndex = null;
+                    ctx.dragX = 0;
+                    ctx.dragY = 0;
+
+                    if (!wasDragging && clickedSpan) {
+                        ctx.startEdit(index, ctx.state[index], clickedSpan);
+                    }
+                }
+
+                window.addEventListener('pointermove', onMove);
+                window.addEventListener('pointerup', onUp);
+                window.addEventListener('pointercancel', onUp);
+            };
+        };
+    </script>
+@endonce
+
 <x-dynamic-component
     :component="$getFieldWrapperView()"
     :field="$field"
@@ -61,129 +194,7 @@
                         state: $wire.{{ $applyStateBindingModifiers("\$entangle('{$statePath}')") }},
                         splitKeys: @js($getSplitKeys()),
                     })"
-            x-init="
-                draggedIndex = null;
-                isDragging = false;
-                dragX = 0;
-                dragY = 0;
-                editingIndex = null;
-                editingValue = '';
-
-                startEdit = (index, tag, el) => {
-                    if (@js($isDisabled)) return;
-                    editingIndex = index;
-                    editingValue = tag;
-                    $nextTick(() => {
-                        const badge = el.closest('.fi-badge');
-                        const inp = badge ? badge.querySelector('[data-tag-edit-input]') : null;
-                        if (inp) {
-                            inp.focus();
-                            inp.select();
-                        }
-                    });
-                };
-
-                saveEdit = (index) => {
-                    if (editingIndex !== index) return;
-                    const trimmed = (editingValue || '').trim();
-                    if (trimmed && Array.isArray(state)) {
-                        const duplicate = state.some((t, i) => i !== index && t === trimmed);
-                        if (!duplicate) {
-                            const next = [...state];
-                            next[index] = trimmed;
-                            state = next;
-                        }
-                    }
-                    editingIndex = null;
-                    editingValue = '';
-                };
-
-                cancelEdit = () => {
-                    editingIndex = null;
-                    editingValue = '';
-                };
-
-                onBadgePointerDown = (index, e) => {
-                    if (@js(! $isReorderable) || editingIndex !== null) return;
-                    if (e.button !== 0 && e.pointerType === 'mouse') return;
-                    if (e.target.closest('button') || e.target.closest('input')) return;
-
-                    const container = e.currentTarget.closest('.fi-fo-tags-input-tags-ctn');
-                    if (!container) return;
-
-                    const startX = e.clientX;
-                    const startY = e.clientY;
-                    const origLeft = e.currentTarget.offsetLeft;
-                    const origTop = e.currentTarget.offsetTop;
-                    const clickedSpan = e.target.closest('[data-tag-label]');
-                    let lastSwapAt = 0;
-
-                    const getDraggedEl = () => container.querySelector('[data-tag-index=\"' + draggedIndex + '\"]');
-
-                    const onMove = (ev) => {
-                        const dxRaw = ev.clientX - startX;
-                        const dyRaw = ev.clientY - startY;
-
-                        if (!isDragging) {
-                            if (Math.hypot(dxRaw, dyRaw) < 5) return;
-                            isDragging = true;
-                            draggedIndex = index;
-                        }
-
-                        const activeEl = getDraggedEl();
-                        if (activeEl) {
-                            dragX = dxRaw - (activeEl.offsetLeft - origLeft);
-                            dragY = dyRaw - (activeEl.offsetTop - origTop);
-                        }
-
-                        const now = Date.now();
-                        if (now - lastSwapAt < 110) return;
-
-                        const items = Array.from(container.querySelectorAll('[data-tag-index]'));
-                        for (const item of items) {
-                            const targetIdx = Number(item.getAttribute('data-tag-index'));
-                            if (targetIdx === draggedIndex) continue;
-                            const r = item.getBoundingClientRect();
-                            if (ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom) {
-                                lastSwapAt = now;
-                                const next = [...state];
-                                const [moved] = next.splice(draggedIndex, 1);
-                                next.splice(targetIdx, 0, moved);
-                                state = next;
-                                draggedIndex = targetIdx;
-                                $nextTick(() => {
-                                    const updatedEl = getDraggedEl();
-                                    if (updatedEl) {
-                                        dragX = (ev.clientX - startX) - (updatedEl.offsetLeft - origLeft);
-                                        dragY = (ev.clientY - startY) - (updatedEl.offsetTop - origTop);
-                                    }
-                                });
-                                break;
-                            }
-                        }
-                    };
-
-                    const onUp = () => {
-                        window.removeEventListener('pointermove', onMove);
-                        window.removeEventListener('pointerup', onUp);
-                        window.removeEventListener('pointercancel', onUp);
-
-                        const wasDragging = isDragging;
-                        isDragging = false;
-                        draggedIndex = null;
-                        dragX = 0;
-                        dragY = 0;
-
-                        if (!wasDragging && clickedSpan) {
-                            startEdit(index, state[index], clickedSpan);
-                        }
-                    };
-
-                    window.addEventListener('pointermove', onMove);
-                    window.addEventListener('pointerup', onUp);
-                    window.addEventListener('pointercancel', onUp);
-                };
-            "
+            x-init="window.setupEditableTags($data, @js($isDisabled), @js($isReorderable))"
             {{ $getExtraAlpineAttributeBag() }}
         >
             <x-filament::input
