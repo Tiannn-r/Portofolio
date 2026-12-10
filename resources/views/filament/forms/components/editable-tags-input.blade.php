@@ -63,9 +63,12 @@
                     })"
             x-init="
                 draggedIndex = null;
-                dragOverIndex = null;
+                isDragging = false;
+                dragX = 0;
+                dragY = 0;
                 editingIndex = null;
                 editingValue = '';
+
                 startEdit = (index, tag, el) => {
                     if (@js($isDisabled)) return;
                     editingIndex = index;
@@ -79,6 +82,7 @@
                         }
                     });
                 };
+
                 saveEdit = (index) => {
                     if (editingIndex !== index) return;
                     const trimmed = (editingValue || '').trim();
@@ -93,45 +97,91 @@
                     editingIndex = null;
                     editingValue = '';
                 };
+
                 cancelEdit = () => {
                     editingIndex = null;
                     editingValue = '';
                 };
-                dragStart = (index, e) => {
-                    if (@js(! $isReorderable) || editingIndex !== null) {
-                        e.preventDefault();
-                        return;
-                    }
-                    draggedIndex = index;
-                    if (e.dataTransfer) {
-                        e.dataTransfer.effectAllowed = 'move';
-                        e.dataTransfer.setData('text/plain', String(index));
-                    }
-                };
-                dragOver = (index, e) => {
-                    if (draggedIndex === null || draggedIndex === index) return;
-                    e.preventDefault();
-                    if (e.dataTransfer) {
-                        e.dataTransfer.dropEffect = 'move';
-                    }
-                    dragOverIndex = index;
-                };
-                dropTag = (targetIndex) => {
-                    if (draggedIndex === null || draggedIndex === targetIndex || !Array.isArray(state)) {
+
+                onBadgePointerDown = (index, e) => {
+                    if (@js(! $isReorderable) || editingIndex !== null) return;
+                    if (e.button !== 0 && e.pointerType === 'mouse') return;
+                    if (e.target.closest('button') || e.target.closest('input')) return;
+
+                    const container = e.currentTarget.closest('.fi-fo-tags-input-tags-ctn');
+                    if (!container) return;
+
+                    const startX = e.clientX;
+                    const startY = e.clientY;
+                    const origLeft = e.currentTarget.offsetLeft;
+                    const origTop = e.currentTarget.offsetTop;
+                    const clickedSpan = e.target.closest('[data-tag-label]');
+                    let lastSwapAt = 0;
+
+                    const getDraggedEl = () => container.querySelector('[data-tag-index=\"' + draggedIndex + '\"]');
+
+                    const onMove = (ev) => {
+                        const dxRaw = ev.clientX - startX;
+                        const dyRaw = ev.clientY - startY;
+
+                        if (!isDragging) {
+                            if (Math.hypot(dxRaw, dyRaw) < 5) return;
+                            isDragging = true;
+                            draggedIndex = index;
+                        }
+
+                        const activeEl = getDraggedEl();
+                        if (activeEl) {
+                            dragX = dxRaw - (activeEl.offsetLeft - origLeft);
+                            dragY = dyRaw - (activeEl.offsetTop - origTop);
+                        }
+
+                        const now = Date.now();
+                        if (now - lastSwapAt < 110) return;
+
+                        const items = Array.from(container.querySelectorAll('[data-tag-index]'));
+                        for (const item of items) {
+                            const targetIdx = Number(item.getAttribute('data-tag-index'));
+                            if (targetIdx === draggedIndex) continue;
+                            const r = item.getBoundingClientRect();
+                            if (ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom) {
+                                lastSwapAt = now;
+                                const next = [...state];
+                                const [moved] = next.splice(draggedIndex, 1);
+                                next.splice(targetIdx, 0, moved);
+                                state = next;
+                                draggedIndex = targetIdx;
+                                $nextTick(() => {
+                                    const updatedEl = getDraggedEl();
+                                    if (updatedEl) {
+                                        dragX = (ev.clientX - startX) - (updatedEl.offsetLeft - origLeft);
+                                        dragY = (ev.clientY - startY) - (updatedEl.offsetTop - origTop);
+                                    }
+                                });
+                                break;
+                            }
+                        }
+                    };
+
+                    const onUp = () => {
+                        window.removeEventListener('pointermove', onMove);
+                        window.removeEventListener('pointerup', onUp);
+                        window.removeEventListener('pointercancel', onUp);
+
+                        const wasDragging = isDragging;
+                        isDragging = false;
                         draggedIndex = null;
-                        dragOverIndex = null;
-                        return;
-                    }
-                    const next = [...state];
-                    const [moved] = next.splice(draggedIndex, 1);
-                    next.splice(targetIndex, 0, moved);
-                    state = next;
-                    draggedIndex = null;
-                    dragOverIndex = null;
-                };
-                dragEnd = () => {
-                    draggedIndex = null;
-                    dragOverIndex = null;
+                        dragX = 0;
+                        dragY = 0;
+
+                        if (!wasDragging && clickedSpan) {
+                            startEdit(index, state[index], clickedSpan);
+                        }
+                    };
+
+                    window.addEventListener('pointermove', onMove);
+                    window.addEventListener('pointerup', onUp);
+                    window.addEventListener('pointercancel', onUp);
                 };
             "
             {{ $getExtraAlpineAttributeBag() }}
@@ -168,7 +218,7 @@
             >
                 <div wire:ignore>
                     <template x-cloak x-if="state?.length">
-                        <div class="fi-fo-tags-input-tags-ctn flex w-full flex-wrap gap-1.5 border-t border-t-gray-200 p-2 dark:border-t-white/10">
+                        <div class="fi-fo-tags-input-tags-ctn flex w-full flex-wrap gap-1.5 border-t border-t-gray-200 p-2 dark:border-t-white/10 select-none">
                             <template
                                 x-for="(tag, index) in state"
                                 x-bind:key="`${index}-${tag}`"
@@ -176,26 +226,17 @@
                             >
                                 <x-filament::badge
                                     :color="$color"
-                                    x-bind:draggable="{{ $isReorderable ? 'editingIndex !== index' : 'false' }}"
-                                    x-on:dragstart="dragStart(index, $event)"
-                                    x-on:dragover.prevent="dragOver(index, $event)"
-                                    x-on:drop.prevent.stop="dropTag(index)"
-                                    x-on:dragend="dragEnd()"
+                                    x-bind:data-tag-index="index"
+                                    x-on:pointerdown="onBadgePointerDown(index, $event)"
+                                    x-bind:style="isDragging && draggedIndex === index
+                                        ? `transform: translate3d(${dragX}px, ${dragY}px, 0) scale(1.06); z-index: 30; position: relative;`
+                                        : 'transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);'"
                                     x-bind:class="{
-                                        'opacity-45 scale-95': draggedIndex === index,
-                                        'ring-2 ring-amber-400 scale-105': dragOverIndex === index && draggedIndex !== index,
-                                        'cursor-grab active:cursor-grabbing': {{ $isReorderable ? 'editingIndex !== index' : 'false' }},
+                                        'shadow-lg ring-1 ring-amber-400/60 cursor-grabbing': isDragging && draggedIndex === index,
+                                        'cursor-grab': {{ $isReorderable ? 'editingIndex !== index && !isDragging' : 'false' }},
                                     }"
-                                    class="transition-all duration-150"
+                                    class="touch-none"
                                 >
-                                    @if ($isReorderable)
-                                        <svg class="w-3 h-3 opacity-55 shrink-0 -ml-0.5 mr-0.5 pointer-events-none" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                                            <circle cx="5" cy="3.5" r="1.25"/><circle cx="11" cy="3.5" r="1.25"/>
-                                            <circle cx="5" cy="8" r="1.25"/><circle cx="11" cy="8" r="1.25"/>
-                                            <circle cx="5" cy="12.5" r="1.25"/><circle cx="11" cy="12.5" r="1.25"/>
-                                        </svg>
-                                    @endif
-
                                     {{ $getTagPrefix() }}
 
                                     <template x-if="editingIndex === index">
@@ -203,6 +244,7 @@
                                             type="text"
                                             data-tag-edit-input
                                             x-model="editingValue"
+                                            x-on:pointerdown.stop
                                             x-on:mousedown.stop
                                             x-on:click.stop
                                             x-on:keydown.enter.prevent.stop="saveEdit(index)"
@@ -215,10 +257,10 @@
 
                                     <template x-if="editingIndex !== index">
                                         <span
+                                            data-tag-label
                                             x-text="tag"
-                                            x-on:click.stop="startEdit(index, tag, $el)"
                                             title="Geser untuk urutkan, klik untuk edit"
-                                            class="select-none text-start cursor-text hover:underline"
+                                            class="select-none text-start cursor-grab hover:underline"
                                         ></span>
                                     </template>
 
