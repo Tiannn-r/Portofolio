@@ -94,6 +94,9 @@ class ProjectResource extends Resource
                         Forms\Components\TagsInput::make('tech_stack')
                             ->label('Teknologi & Tech Stack')
                             ->placeholder('Ketik teknologi lalu Enter (misal: Kotlin, Laravel 11, Vue 3, Tailwind CSS)...')
+                            ->reorderable()
+                            ->view('filament.forms.components.editable-tags-input')
+                            ->helperText('Geser badge untuk mengubah urutan, atau klik nama teknologi untuk mengedit.')
                             ->required()
                             ->columnSpanFull(),
 
