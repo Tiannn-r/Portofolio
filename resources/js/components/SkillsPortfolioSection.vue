@@ -194,12 +194,76 @@
           {{ activeModalProject.category }}
         </span>
 
-        <div class="rounded-xl overflow-hidden border border-forest-700 h-60 sm:h-72 flex items-center justify-center bg-forest-950 ring-1 ring-sage-400/20">
-          <img
-            :src="activeModalProject.thumbnail_url || activeModalProject.thumbnail"
-            :alt="activeModalProject.title"
-            class="w-full h-full object-cover object-center"
-          />
+        <div>
+          <div
+            class="relative rounded-xl overflow-hidden border border-forest-700 h-60 sm:h-72 bg-forest-950 ring-1 ring-sage-400/20 select-none"
+            :class="modalImages.length > 1 ? 'cursor-grab active:cursor-grabbing touch-pan-y' : ''"
+            @pointerdown="onSliderPointerDown"
+            @pointerup="onSliderPointerUp"
+            @pointercancel="sliderPointerStartX = null"
+          >
+            <!-- Horizontal Slide Track -->
+            <div
+              class="flex w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              :style="{ transform: `translateX(-${activeImageIndex * 100}%)` }"
+            >
+              <div
+                v-for="(imgUrl, imgIdx) in modalImages"
+                :key="`${imgIdx}-${imgUrl}`"
+                class="w-full h-full shrink-0 flex items-center justify-center"
+              >
+                <img
+                  :src="imgUrl"
+                  :alt="`${activeModalProject.title} (${imgIdx + 1})`"
+                  class="w-full h-full object-cover object-center pointer-events-none"
+                  draggable="false"
+                />
+              </div>
+            </div>
+
+            <!-- Left / Right Slide Arrows (Only shown when > 1 image) -->
+            <template v-if="modalImages.length > 1">
+              <button
+                type="button"
+                @click.stop="prevImage"
+                aria-label="Foto sebelumnya"
+                class="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-forest-950/75 hover:bg-forest-900 border border-forest-700/80 text-mint-100 hover:text-warm-400 backdrop-blur-md flex items-center justify-center transition-all duration-200 shadow-lg cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                @click.stop="nextImage"
+                aria-label="Foto selanjutnya"
+                class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-forest-950/75 hover:bg-forest-900 border border-forest-700/80 text-mint-100 hover:text-warm-400 backdrop-blur-md flex items-center justify-center transition-all duration-200 shadow-lg cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </template>
+          </div>
+
+          <!-- Image Pagination Dots (Only shown when > 1 image) -->
+          <div
+            v-if="modalImages.length > 1"
+            class="mt-2.5 flex items-center justify-center gap-1.5"
+          >
+            <button
+              v-for="(_, dotIdx) in modalImages"
+              :key="`img-dot-${dotIdx}`"
+              type="button"
+              @click="activeImageIndex = dotIdx"
+              :aria-label="`Lihat foto ${dotIdx + 1}`"
+              class="h-1.5 rounded-full transition-all duration-300 cursor-pointer"
+              :class="activeImageIndex === dotIdx
+                ? 'w-6 bg-warm-400'
+                : 'w-2 bg-forest-700 hover:bg-sage-400/70'"
+            ></button>
+          </div>
         </div>
 
         <p class="text-sm text-mint-100/90 leading-relaxed whitespace-pre-line">
@@ -288,6 +352,56 @@ const selectedCategory = ref('Semua');
 const currentPage = ref(1);
 const perPage = 6;
 const activeModalProject = ref(null);
+const activeImageIndex = ref(0);
+const sliderPointerStartX = ref(null);
+
+const modalImages = computed(() => {
+  if (!activeModalProject.value) return [];
+  const imgs = [];
+  const cover = activeModalProject.value.thumbnail_url || activeModalProject.value.thumbnail;
+  if (cover) imgs.push(cover);
+  const gallery = activeModalProject.value.gallery_urls || activeModalProject.value.gallery || [];
+  if (Array.isArray(gallery)) {
+    gallery.forEach((img) => {
+      if (img && !imgs.includes(img)) {
+        imgs.push(img);
+      }
+    });
+  }
+  return imgs;
+});
+
+const prevImage = () => {
+  if (modalImages.value.length <= 1) return;
+  activeImageIndex.value =
+    (activeImageIndex.value - 1 + modalImages.value.length) % modalImages.value.length;
+};
+
+const nextImage = () => {
+  if (modalImages.value.length <= 1) return;
+  activeImageIndex.value = (activeImageIndex.value + 1) % modalImages.value.length;
+};
+
+const onSliderPointerDown = (e) => {
+  if (modalImages.value.length <= 1) return;
+  if (e.target.closest('button')) return;
+  sliderPointerStartX.value = e.clientX;
+};
+
+const onSliderPointerUp = (e) => {
+  if (sliderPointerStartX.value === null || modalImages.value.length <= 1) {
+    sliderPointerStartX.value = null;
+    return;
+  }
+  const diff = e.clientX - sliderPointerStartX.value;
+  sliderPointerStartX.value = null;
+  if (Math.abs(diff) < 35) return;
+  if (diff < 0) {
+    nextImage();
+  } else {
+    prevImage();
+  }
+};
 
 const defaultProjects = [
   {
@@ -377,6 +491,8 @@ const goToPage = (page) => {
 };
 
 const openModal = (project) => {
+  activeImageIndex.value = 0;
+  sliderPointerStartX.value = null;
   activeModalProject.value = project;
 };
 

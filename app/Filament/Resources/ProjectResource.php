@@ -81,14 +81,28 @@ class ProjectResource extends Resource
                     ->columns(2)
                     ->schema([
                         Forms\Components\FileUpload::make('thumbnail')
-                            ->label('Foto Sampul / Tangkapan Layar (Thumbnail)')
+                            ->label('Foto Sampul / Tangkapan Layar Utama (Thumbnail)')
                             ->image()
                             ->disk('public')
                             ->directory('projects')
                             ->visibility('public')
                             ->openable()
                             ->downloadable()
-                            ->helperText('Unggah tangkapan layar antarmuka atau gambar sampul proyek (PNG, JPG, atau WebP).')
+                            ->helperText('Unggah foto utama proyek yang tampil di kartu portofolio dan slide pertama (PNG, JPG, atau WebP).')
+                            ->columnSpanFull(),
+
+                        Forms\Components\FileUpload::make('gallery')
+                            ->label('Galeri Foto Tambahan (Opsional)')
+                            ->image()
+                            ->multiple()
+                            ->reorderable()
+                            ->appendFiles()
+                            ->disk('public')
+                            ->directory('projects/gallery')
+                            ->visibility('public')
+                            ->openable()
+                            ->downloadable()
+                            ->helperText('Unggah beberapa foto tambahan agar gambar detail proyek bisa di-slide ke kanan. Geser untuk mengatur urutan foto.')
                             ->columnSpanFull(),
 
                         Forms\Components\TagsInput::make('tech_stack')
